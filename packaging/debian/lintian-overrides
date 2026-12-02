@@ -1,0 +1,5 @@
+slipcase-viewer: custom-library-search-path *
+slipcase-viewer: embedded-library *
+slipcase-viewer: shared-library-lacks-prerequisites [usr/lib/slipcase-viewer/lib/libapp.so]
+slipcase-viewer: no-manual-page [usr/bin/slipcase-viewer]
+slipcase-viewer: duplicate-font-file *

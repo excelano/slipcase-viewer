@@ -45,3 +45,8 @@ for spec in mdpi:1 hdpi:1.5 xhdpi:2 xxhdpi:3 xxxhdpi:4; do
   size="$(awk "BEGIN { print 108 * $scale }")"
   rsvg-convert -w "$size" -h "$size" "$work/foreground.svg" -o "$res/mipmap-$density/ic_launcher_foreground.png"
 done
+
+linux="$app/linux/icons"
+mkdir -p "$linux"
+cp "$work/full.svg" "$linux/com.excelano.slipcase.viewer.svg"
+opaque 256 "$linux/com.excelano.slipcase.viewer.png"

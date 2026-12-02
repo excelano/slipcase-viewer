@@ -1,0 +1,72 @@
+#!/bin/sh
+# Author: David M. Anderson
+# Built with AI assistance (Claude, Anthropic)
+set -eu
+
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+root=$(CDPATH= cd -- "${here}/../.." && pwd)
+app="${root}/app"
+outdir="${root}/dist"
+name=slipcase-viewer
+id=com.excelano.slipcase.viewer
+
+[ $# -eq 0 ] || { echo "usage: build-deb.sh" >&2; exit 2; }
+
+version=$(sed -n 's/^version: *\([0-9][0-9.]*\).*/\1/p' "${app}/pubspec.yaml")
+[ -n "$version" ] || { echo "build-deb.sh: no version in app/pubspec.yaml" >&2; exit 1; }
+changelog_version=$(sed -n '1s/^[^(]*(\([^)]*\)).*/\1/p' "${here}/changelog")
+[ "$changelog_version" = "$version" ] || {
+    echo "build-deb.sh: the changelog's newest entry is ${changelog_version:-unreadable}," \
+         "and app/pubspec.yaml says ${version}" >&2
+    exit 1
+}
+
+arch=$(dpkg-architecture -qDEB_HOST_ARCH)
+case "$arch" in
+    amd64) bundle="${app}/build/linux/x64/release/bundle" ;;
+    arm64) bundle="${app}/build/linux/arm64/release/bundle" ;;
+    *) echo "build-deb.sh: no Flutter build for ${arch}" >&2; exit 1 ;;
+esac
+
+(cd "$app" && flutter build linux --release) >&2
+
+stage=$(mktemp -d)
+trap 'rm -rf "$stage"' EXIT
+chmod 0755 "$stage"
+
+lib="${stage}/usr/lib/${name}"
+doc="${stage}/usr/share/doc/${name}"
+icons="${stage}/usr/share/icons/hicolor"
+fonts="${root}/packages/office_view/fonts"
+mkdir -p "${stage}/DEBIAN" "${stage}/usr/bin" "${stage}/usr/lib" "${stage}/usr/share/applications" \
+    "${icons}/scalable/apps" "${icons}/256x256/apps" "$doc"
+
+cp -r "$bundle" "$lib"
+rm -f "${lib}/lib/libdartjni.so"
+ln -s "../lib/${name}/${name}" "${stage}/usr/bin/${name}"
+install -m 0644 "${root}/packaging/linux/${name}.desktop" "${stage}/usr/share/applications/"
+install -m 0644 "${app}/linux/icons/${id}.svg" "${icons}/scalable/apps/"
+install -m 0644 "${app}/linux/icons/${id}.png" "${icons}/256x256/apps/"
+install -m 0644 "${here}/copyright" "${doc}/copyright"
+install -m 0644 "${fonts}/Carlito-OFL.txt" "${fonts}/Caladea-OFL.txt" "${doc}/"
+install -D -m 0644 "${here}/lintian-overrides" "${stage}/usr/share/lintian/overrides/${name}"
+gzip -9nc "${here}/changelog" > "${doc}/changelog.gz"
+
+strip --strip-unneeded "${lib}/${name}" "${lib}"/lib/*.so
+find "$stage" -type d -exec chmod 0755 {} +
+find "${stage}/usr" -type f -exec chmod go-w {} +
+
+sed -e "s/@VERSION@/${version}/" -e "s/@ARCH@/${arch}/" \
+    -e "s/@SIZE@/$(du -ks "${stage}/usr" | cut -f1)/" \
+    "${here}/control.in" > "${stage}/DEBIAN/control"
+
+(
+    cd "$stage"
+    find . -type f ! -path './DEBIAN/*' -printf '%P\0' | sort -z | xargs -0 md5sum > DEBIAN/md5sums
+)
+chmod 0644 "${stage}/DEBIAN/md5sums"
+
+mkdir -p "$outdir"
+deb="${outdir}/${name}_${version}_${arch}.deb"
+dpkg-deb --root-owner-group --build "$stage" "$deb" >/dev/null
+echo "$deb"

@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Slipcase Viewer
+GenericName=Document viewer
+GenericName[de]=Dokumentbetrachter
+Comment=View Slipcase containers and OpenDocument files with their metadata
+Comment[de]=Slipcase-Container und OpenDocument-Dateien mit ihren Metadaten ansehen
+Exec=slipcase-viewer %F
+Icon=com.excelano.slipcase.viewer
+Terminal=false
+Categories=Office;Viewer;
+MimeType=application/vnd.excelano.slipcase+zip;application/x.slipcase-pdf+zip;application/x.slipcase-document+zip;application/x.slipcase-image+zip;application/x.slipcase-audio+zip;application/x.slipcase-video+zip;application/vnd.oasis.opendocument.text;application/vnd.oasis.opendocument.spreadsheet;application/vnd.oasis.opendocument.presentation;
+Keywords=slipcase;slpc;flyleaf;opendocument;odt;ods;odp;metadata;viewer;
+Keywords[de]=slipcase;slpc;Flyleaf;OpenDocument;odt;ods;odp;Metadaten;Betrachter;
+StartupWMClass=com.excelano.slipcase.viewer
+StartupNotify=true
