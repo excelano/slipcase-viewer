@@ -1,0 +1,35 @@
+name: slipcase_viewer
+description: A read-only viewer for Slipcase containers and OpenDocument files.
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.0
+resolution: workspace
+
+dependencies:
+  cupertino_ui: ^1.1.7
+  file_selector: ^1.1.0
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  material_ui: ^1.1.0
+  office_view:
+    path: ../packages/office_view
+  path_provider: ^2.1.6
+  share_plus: ^13.3.1
+  slpc:
+    git: https://github.com/excelano/slpc-dart.git
+  toml: ^0.18.0
+  url_launcher: ^6.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  generate: true
+  uses-material-design: true
