@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'incoming_files.dart';
 import 'l10n/app_localizations.dart';
+import 'language.dart';
 import 'opening.dart';
 import 'ui/document_page.dart';
 import 'ui/home_page.dart';
@@ -56,6 +57,7 @@ class _ViewerAppState extends State<ViewerApp> {
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       theme: _theme(Brightness.light),
       darkTheme: _theme(Brightness.dark),
+      locale: environmentLanguage,
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
