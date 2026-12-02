@@ -50,3 +50,41 @@ linux="$app/linux/icons"
 mkdir -p "$linux"
 cp "$work/full.svg" "$linux/com.excelano.slipcase.viewer.svg"
 opaque 256 "$linux/com.excelano.slipcase.viewer.png"
+
+rounded() {
+  local size=$1 inner radius
+  inner=$(( size - 2 * ((size * 6 + 50) / 100) ))
+  radius=$(( (inner * 22 + 50) / 100 ))
+  rsvg-convert -w "$inner" -h "$inner" "$work/full.svg" -o "$work/inner.png"
+  magick "$work/inner.png" \
+    \( -size "${inner}x${inner}" xc:none -fill white \
+       -draw "roundrectangle 0,0 $((inner - 1)),$((inner - 1)) $radius,$radius" \) \
+    -alpha set -compose DstIn -composite -compose Over \
+    -background none -gravity center -extent "${size}x${size}" -define png:exclude-chunks=date,time "PNG32:$2"
+}
+
+placed() {
+  rounded "$1" "$work/placed.png"
+  magick "$work/placed.png" -background none -gravity center -extent "${2}x${3}" -define png:exclude-chunks=date,time "PNG32:$4"
+}
+
+for size in 16 24 32 48 64 256; do rounded "$size" "$work/ico-$size.png"; done
+magick "$work"/ico-{16,24,32,48,64,256}.png "$app/windows/runner/resources/app_icon.ico"
+
+win="$here/../windows/assets"
+rm -rf "$win"
+mkdir -p "$win"
+container="$here/../../../slipcase-common/icons/application-vnd.excelano.slipcase+zip.svg"
+for scale in 100 125 150 200 400; do
+  s() { echo $(( ($1 * scale + 50) / 100 )); }
+  placed "$(s 44)" "$(s 44)" "$(s 44)" "$win/Square44x44Logo.scale-$scale.png"
+  placed "$(s 100)" "$(s 150)" "$(s 150)" "$win/Square150x150Logo.scale-$scale.png"
+  placed "$(s 100)" "$(s 310)" "$(s 150)" "$win/Wide310x150Logo.scale-$scale.png"
+  placed "$(s 50)" "$(s 50)" "$(s 50)" "$win/StoreLogo.scale-$scale.png"
+  rsvg-convert -w "$(s 64)" -h "$(s 64)" "$container" -o "$win/slipcase.scale-$scale.png"
+done
+for size in 16 24 32 48 256; do
+  for form in "" _altform-unplated _altform-lightunplated; do
+    rounded "$size" "$win/Square44x44Logo.targetsize-$size$form.png"
+  done
+done
