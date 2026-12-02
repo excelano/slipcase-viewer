@@ -62,10 +62,13 @@ final class OpenedFiles {
     let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
     let dir = caches.appendingPathComponent("incoming/\(UUID().uuidString)", isDirectory: true)
     let target = dir.appendingPathComponent("received")
-    do {
-      try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-      try FileManager.default.copyItem(at: url, to: target)
-    } catch {
+    var copied = false
+    var coordination: NSError?
+    NSFileCoordinator().coordinate(readingItemAt: url, options: .withoutChanges, error: &coordination) { readable in
+      copied = (try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)) != nil
+        && (try? FileManager.default.copyItem(at: readable, to: target)) != nil
+    }
+    guard copied else {
       try? FileManager.default.removeItem(at: dir)
       return nil
     }
