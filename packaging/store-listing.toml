@@ -16,6 +16,7 @@ The info button at the top right shows the document's metadata: a container's fl
 """
 
 [locales."de-de"]
+website = "https://excelano.com/slipcase-viewer/"
 privacy = "https://excelano.com/legal/#slipcase-viewer"
 support = "https://excelano.com/support/?app=Slipcase%20Viewer&channel=App%20Store"
 description = """
@@ -41,6 +42,7 @@ promotional-text = "Öffnen Sie .odt-, .ods- und .slpc-Dateien auf dem iPhone un
 keywords = "odt,ods,opendocument,libreoffice,slpc,metadaten,textdokument,tabelle,betrachter,openoffice"
 
 [locales."en-us"]
+website = "https://excelano.com/slipcase-viewer/"
 privacy = "https://excelano.com/legal/#slipcase-viewer"
 support = "https://excelano.com/support/?app=Slipcase%20Viewer&channel=App%20Store"
 description = """
