@@ -4,6 +4,7 @@
 import 'dart:io';
 import 'dart:isolate';
 import 'dart:math';
+import 'dart:typed_data';
 import 'dart:ui' show Rect;
 
 import 'package:flutter/services.dart' show MethodChannel;
@@ -17,7 +18,7 @@ const _files = MethodChannel('com.excelano.slipcase.viewer/files');
 
 Future<void> openIn(Opened opened, {Rect? origin}) async {
   final file = switch (opened) {
-    OpenedContainer(:final incoming, :final container) => await _extractContent(
+    OpenedContainer(:final incoming, :final container) => await extractContent(
       incoming.path,
       container.contentName,
     ),
@@ -46,9 +47,9 @@ Future<Directory> _handoffDirectory() async {
   return Directory('${(await outgoingDirectory()).path}/$id').create(recursive: true);
 }
 
-Future<File> _extractContent(String containerPath, String contentName) async {
+Future<File> extractContent(String containerPath, String fileName) async {
   final dir = await _handoffDirectory();
-  final target = '${dir.path}/$contentName';
+  final target = '${dir.path}/${fileName.split('/').last}';
   await Isolate.run(() {
     final source = File(containerPath).openSync();
     final sink = File(target).openSync(mode: FileMode.writeOnly);
@@ -70,3 +71,18 @@ Future<File> _copyRaw(Incoming incoming) async {
   final name = incoming.name.split(RegExp(r'[/\\]')).last;
   return File(incoming.path).copy('${dir.path}/${name.isEmpty ? 'file' : name}');
 }
+
+Future<Uint8List> contentHead(String containerPath, {int bytes = 512}) => Isolate.run(() {
+  final source = File(containerPath).openSync();
+  try {
+    final out = BytesBuilder(copy: false);
+    for (final chunk in Container.fromFile(source, limits: viewerLimits).readContent()) {
+      out.add(chunk);
+      if (out.length >= bytes) break;
+    }
+    final head = out.takeBytes();
+    return head.length > bytes ? Uint8List.sublistView(head, 0, bytes) : head;
+  } finally {
+    source.closeSync();
+  }
+});

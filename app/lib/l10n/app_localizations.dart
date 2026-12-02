@@ -457,6 +457,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Speaker notes'**
   String get speakerNotes;
+
+  /// No description provided for @textTruncated.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the beginning of this file is shown'**
+  String get textTruncated;
+
+  /// No description provided for @play.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get play;
+
+  /// No description provided for @pause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get pause;
 }
 
 class _AppLocalizationsDelegate

@@ -8,8 +8,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:office_view/office_view.dart';
 import 'package:slpc/slpc.dart' as slpc;
 
+import '../content_kind.dart';
+import '../handoff.dart';
 import '../l10n/app_localizations.dart';
 import '../opening.dart';
+import 'content_views.dart';
 import 'notice_card.dart';
 import 'odf_reader.dart';
 
@@ -18,18 +21,6 @@ class ContentPane extends StatelessWidget {
 
   final OpenedContainer opened;
   final void Function(BuildContext anchor) onOpenIn;
-
-  static const _shownOdf = ['text', 'spreadsheet', 'presentation'];
-  static const _shownExtensions = ['.odt', '.ott', '.ods', '.ots', '.odp', '.otp'];
-
-  bool get _isShownOdf {
-    final container = opened.container;
-    final name = container.contentName.toLowerCase();
-    final content = container.flyleaf['content'];
-    final mediaType = content is Map ? content['media_type'] : null;
-    return _shownExtensions.any(name.endsWith) ||
-        (mediaType is String && _shownOdf.any((kind) => mediaType.startsWith('$odfMediaPrefix$kind')));
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -45,11 +36,102 @@ class ContentPane extends StatelessWidget {
         detail: problem,
       );
     }
-    final size = container.contentSize;
-    if (_isShownOdf && size != null && size <= odfFileBytes) {
-      return _ContainedOdf(opened: opened, name: name, onOpenIn: onOpenIn);
+    return _RoutedContent(opened: opened, name: name, onOpenIn: onOpenIn);
+  }
+}
+
+typedef _Route = ({ContentKind kind, File? file});
+
+class _RoutedContent extends StatefulWidget {
+  const _RoutedContent({required this.opened, required this.name, required this.onOpenIn});
+
+  final OpenedContainer opened;
+  final String name;
+  final void Function(BuildContext anchor) onOpenIn;
+
+  @override
+  State<_RoutedContent> createState() => _RoutedContentState();
+}
+
+class _RoutedContentState extends State<_RoutedContent> {
+  late final Future<_Route> _route = _prepare();
+
+  Future<void> _discard() async {
+    try {
+      await (await _route).file?.parent.delete(recursive: true);
+    } on Object {
+      return;
     }
-    return NoticeCard(name: name, size: size, message: l10n.contentNotShownHere, onOpenIn: onOpenIn);
+  }
+
+  @override
+  void dispose() {
+    _discard();
+    super.dispose();
+  }
+
+  Future<_Route> _prepare() async {
+    final container = widget.opened.container;
+    final path = widget.opened.incoming.path;
+    final content = container.flyleaf['content'];
+    final mediaType = content is Map ? content['media_type'] : null;
+    final head = await contentHead(path);
+    final kind = contentKind(container.contentName, mediaType is String ? mediaType : null, head);
+    if (!_shown(kind)) return (kind: kind, file: null);
+    if (kind == ContentKind.odf) {
+      final size = container.contentSize;
+      return (kind: size != null && size <= odfFileBytes ? kind : ContentKind.other, file: null);
+    }
+    var name = container.contentName;
+    if (kind == ContentKind.pdf && extensionOf(name) != 'pdf') name = '$name.pdf';
+    return (kind: kind, file: await extractContent(path, name));
+  }
+
+  static bool _shown(ContentKind kind) => switch (kind) {
+    ContentKind.other => false,
+    ContentKind.ooxml => Platform.isIOS,
+    _ => true,
+  };
+
+  Widget _notice({String? message, String? title, String? detail, bool busy = false}) => NoticeCard(
+    name: widget.name,
+    size: widget.opened.container.contentSize,
+    message: message,
+    title: title,
+    detail: detail,
+    busy: busy,
+    onOpenIn: busy ? null : widget.onOpenIn,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return FutureBuilder<_Route>(
+      future: _route,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) return _notice(title: l10n.renderFailed, detail: '${snapshot.error}');
+        final route = snapshot.data;
+        if (route == null) return _notice(busy: true);
+        final file = route.file;
+        Widget fallback(BuildContext context) => Platform.isIOS && file != null
+            ? QuickLookView(file: file)
+            : _notice(title: l10n.renderFailed);
+        return switch ((route.kind, file)) {
+          (ContentKind.odf, _) => _ContainedOdf(opened: widget.opened, name: widget.name, onOpenIn: widget.onOpenIn),
+          (ContentKind.pdf || ContentKind.ooxml, final f?) when Platform.isIOS => QuickLookView(file: f),
+          (ContentKind.pdf, final f?) => PdfContent(file: f),
+          (ContentKind.image, final f?) => ImageContent(file: f, fallback: fallback),
+          (ContentKind.video || ContentKind.audio, final f?) => MediaContent(
+            file: f,
+            audio: route.kind == ContentKind.audio,
+            fallback: fallback,
+          ),
+          (ContentKind.text, final f?) => TextContent(file: f),
+          (ContentKind.csv, final f?) => CsvContent(file: f, name: widget.name),
+          _ => _notice(message: l10n.contentNotShownHere),
+        };
+      },
+    );
   }
 }
 

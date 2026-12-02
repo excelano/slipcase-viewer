@@ -59,5 +59,8 @@
   "hiddenSlide": "in der Bildschirmpräsentation ausgeblendet",
   "previousSlide": "Vorherige Folie",
   "nextSlide": "Nächste Folie",
-  "speakerNotes": "Notizen"
+  "speakerNotes": "Notizen",
+  "textTruncated": "Nur der Anfang dieser Datei wird angezeigt",
+  "play": "Abspielen",
+  "pause": "Pause"
 }

@@ -225,4 +225,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get speakerNotes => 'Notizen';
+
+  @override
+  String get textTruncated => 'Nur der Anfang dieser Datei wird angezeigt';
+
+  @override
+  String get play => 'Abspielen';
+
+  @override
+  String get pause => 'Pause';
 }

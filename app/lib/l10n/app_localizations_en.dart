@@ -223,4 +223,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get speakerNotes => 'Speaker notes';
+
+  @override
+  String get textTruncated => 'Only the beginning of this file is shown';
+
+  @override
+  String get play => 'Play';
+
+  @override
+  String get pause => 'Pause';
 }

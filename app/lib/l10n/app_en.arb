@@ -109,5 +109,8 @@
   "hiddenSlide": "hidden in the slide show",
   "previousSlide": "Previous slide",
   "nextSlide": "Next slide",
-  "speakerNotes": "Speaker notes"
+  "speakerNotes": "Speaker notes",
+  "textTruncated": "Only the beginning of this file is shown",
+  "play": "Play",
+  "pause": "Pause"
 }

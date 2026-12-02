@@ -2,6 +2,7 @@
 // Built with AI assistance (Claude, Anthropic)
 
 import Flutter
+import QuickLook
 import UIKit
 
 @main
@@ -19,6 +20,60 @@ import UIKit
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "OpenedFiles") {
       openedFiles.register(with: registrar.messenger())
+    }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "QuickLook") {
+      registrar.register(QuickLookFactory(), withId: "com.excelano.slipcase.viewer/quicklook")
+    }
+  }
+}
+
+final class QuickLookFactory: NSObject, FlutterPlatformViewFactory {
+  func createArgsCodec() -> FlutterMessageCodec & NSObjectProtocol {
+    FlutterStandardMessageCodec.sharedInstance()
+  }
+
+  func create(withFrame frame: CGRect, viewIdentifier viewId: Int64, arguments args: Any?) -> FlutterPlatformView {
+    QuickLookView(frame: frame, path: (args as? [String: Any])?["path"] as? String ?? "")
+  }
+}
+
+final class QuickLookView: NSObject, FlutterPlatformView, QLPreviewControllerDataSource {
+  private let container: UIView
+  private let controller = QLPreviewController()
+  private let url: URL
+
+  init(frame: CGRect, path: String) {
+    url = URL(fileURLWithPath: path)
+    container = UIView(frame: frame)
+    super.init()
+    controller.dataSource = self
+    controller.view.frame = container.bounds
+    controller.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+    container.addSubview(controller.view)
+    DispatchQueue.main.async { [weak self] in self?.attach() }
+  }
+
+  private func attach() {
+    let window = container.window ?? UIApplication.shared.connectedScenes
+      .compactMap { ($0 as? UIWindowScene)?.keyWindow }.first
+    guard let parent = window?.rootViewController, controller.parent == nil else { return }
+    parent.addChild(controller)
+    controller.didMove(toParent: parent)
+  }
+
+  func view() -> UIView { container }
+
+  func numberOfPreviewItems(in controller: QLPreviewController) -> Int { 1 }
+
+  func previewController(_ controller: QLPreviewController, previewItemAt index: Int) -> QLPreviewItem {
+    url as NSURL
+  }
+
+  deinit {
+    let controller = self.controller
+    DispatchQueue.main.async {
+      controller.willMove(toParent: nil)
+      controller.removeFromParent()
     }
   }
 }
