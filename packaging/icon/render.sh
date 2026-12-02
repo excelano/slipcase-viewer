@@ -6,7 +6,7 @@ set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
 app="$here/../../app"
-background="#dfe7f1"
+background="#4a6fa5"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
@@ -15,13 +15,13 @@ drawing="$(cat "$here/drawing.svg")"
 cat > "$work/full.svg" <<EOF
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 <rect width="64" height="64" fill="$background"/>
-<g transform="translate(32 32) scale(0.68) translate(-32 -30.5)">$drawing</g>
+$drawing
 </svg>
 EOF
 
 cat > "$work/foreground.svg" <<EOF
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
-<g transform="translate(54 54) scale(0.86) translate(-32 -30.5)">$drawing</g>
+<g transform="translate(54 54) scale(1.1) translate(-32 -32)">$drawing</g>
 </svg>
 EOF
 
