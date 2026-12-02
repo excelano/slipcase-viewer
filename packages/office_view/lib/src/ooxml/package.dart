@@ -6,10 +6,12 @@ import 'dart:typed_data';
 
 import 'package:xml/xml.dart';
 
+import '../grid/model.dart';
 import '../package.dart';
 import '../text/model.dart';
 import '../zip.dart';
 import 'docx.dart';
+import 'xlsx.dart';
 
 enum OoxmlKind { document, workbook, presentation }
 
@@ -158,6 +160,11 @@ class OoxmlPackage {
   FlowDocument readText() {
     if (kind != OoxmlKind.document) throw StateError('not a Word document');
     return DocxReader(this).read();
+  }
+
+  Workbook readSheets() {
+    if (kind != OoxmlKind.workbook) throw StateError('not an Excel workbook');
+    return XlsxReader(this).read();
   }
 }
 

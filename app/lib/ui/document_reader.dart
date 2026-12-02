@@ -31,6 +31,7 @@ class DocumentReader extends StatefulWidget {
       locked = false,
       _read = switch (package.kind) {
         OoxmlKind.document => () => Isolate.run(package.readText),
+        OoxmlKind.workbook => () => Isolate.run(package.readSheets),
         _ => null,
       };
 

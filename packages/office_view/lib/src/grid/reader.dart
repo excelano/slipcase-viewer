@@ -11,31 +11,15 @@ import '../package.dart';
 import '../text/model.dart';
 import '../text/reader.dart';
 import '../text/styles.dart';
+import '../xml_events.dart';
+import 'builder.dart';
 import 'model.dart';
 
-const _maxRows = 100000;
-const _maxColumns = 1024;
-const _defaultColumnWidth = 0.8925 * 96;
-const _defaultRowHeight = 0.1783 * 96;
 
-class _Column {
-  const _Column(this.width, this.hidden, this.cellStyle);
+class _Column extends SheetColumn {
+  const _Column(super.width, super.hidden, this.cellStyle);
 
-  final double width;
-  final bool hidden;
   final String? cellStyle;
-}
-
-class _Row {
-  _Row(this.height, this.hidden, this.cells, this.lastContent, this.rowSpans);
-
-  final double height;
-  final bool hidden;
-  final List<GridCell?> cells;
-  final int lastContent;
-  final bool rowSpans;
-
-  bool get hasContent => lastContent >= 0;
 }
 
 class _View {
@@ -43,44 +27,6 @@ class _View {
 
   final int frozenColumns;
   final int frozenRows;
-}
-
-class _SheetBuilder {
-  _SheetBuilder(this.name);
-
-  final String name;
-  final columns = <_Column>[];
-  final rows = <_Row>[];
-  final _pending = <(_Row, int)>[];
-  var truncated = false;
-
-  bool get full => rows.length >= _maxRows;
-
-  void addColumn(_Column column, int repeat) {
-    for (var i = 0; i < repeat && columns.length < _maxColumns; i++) {
-      columns.add(column);
-    }
-  }
-
-  void addRow(_Row row, int repeat) {
-    if (!row.hasContent) {
-      _pending.add((row, repeat));
-      return;
-    }
-    for (final (blank, count) in _pending) {
-      for (var i = 0; i < count && !full; i++) {
-        rows.add(blank);
-      }
-    }
-    _pending.clear();
-    for (var i = 0; i < repeat; i++) {
-      if (full) {
-        truncated = true;
-        return;
-      }
-      rows.add(row);
-    }
-  }
 }
 
 class SheetReader {
@@ -111,7 +57,7 @@ class SheetReader {
     final sheets = <Sheet>[];
     final head = <XmlElement>[];
     XmlStartElementEvent? root;
-    _SheetBuilder? sheet;
+    SheetBuilder<_Column>? sheet;
     var spreadsheet = false;
     var depth = 0;
     var sheetDepth = -1;
@@ -120,7 +66,8 @@ class SheetReader {
       if (event is XmlEndElementEvent) {
         depth--;
         if (depth == sheetDepth && sheet != null) {
-          sheets.add(_finish(sheet, views[sheet.name]));
+          final view = views[sheet.name];
+          sheets.add(sheet.finish(frozenRows: view?.frozenRows ?? 0, frozenColumns: view?.frozenColumns ?? 0));
           sheet = null;
           sheetDepth = -1;
         }
@@ -135,30 +82,30 @@ class SheetReader {
       final ns = event.namespaceUri;
       final local = event.localName;
       if (sheet != null && ns == Ns.table && local == 'table-row') {
-        final row = _subtree(event, events, root);
+        final row = subtree(event, events, root);
         if (!sheet.full) sheet.addRow(_row(row, sheet.columns), _count(row, 'number-rows-repeated'));
         continue;
       }
       if (sheet != null && ns == Ns.table && local == 'table-column') {
-        final column = _subtree(event, events, root);
+        final column = subtree(event, events, root);
         sheet.addColumn(_column(column), _count(column, 'number-columns-repeated'));
         continue;
       }
       if (sheet == null && depth == 1 && ns == Ns.office && (local == 'font-face-decls' || local == 'automatic-styles')) {
-        head.add(_subtree(event, events, root));
+        head.add(subtree(event, events, root));
         continue;
       }
       if (ns == Ns.office && local == 'spreadsheet') spreadsheet = true;
       if (sheet == null && spreadsheet && ns == Ns.table && local == 'table') {
         _textReader ??= TextReader(_package, _headDocument(root, head), _styleDocument);
-        final style = _styles.merged('table', _attribute(event, Ns.table, 'style-name'), (s) => s.table);
-        final name = _attribute(event, Ns.table, 'name') ?? '';
+        final style = _styles.merged('table', eventAttribute(event, Ns.table, 'style-name'), (s) => s.table);
+        final name = eventAttribute(event, Ns.table, 'name') ?? '';
         if (style['table:display'] == 'false') {
-          _skip(event, events);
+          skipElement(event, events);
         } else if (event.isSelfClosing) {
           sheets.add(Sheet(name));
         } else {
-          sheet = _SheetBuilder(name);
+          sheet = SheetBuilder<_Column>(name);
           sheetDepth = depth;
           depth++;
         }
@@ -179,114 +126,16 @@ class SheetReader {
     ),
   ]);
 
-  static XmlElement _subtree(XmlStartElementEvent start, Iterator<XmlEvent> events, XmlStartElementEvent root) {
-    final collected = <XmlEvent>[XmlStartElementEvent(root.name, root.attributes, false), start];
-    var depth = start.isSelfClosing ? 0 : 1;
-    while (depth > 0 && events.moveNext()) {
-      final event = events.current;
-      collected.add(event);
-      if (event is XmlStartElementEvent && !event.isSelfClosing) depth++;
-      if (event is XmlEndElementEvent) depth--;
-    }
-    collected.add(XmlEndElementEvent(root.name));
-    return (const XmlNodeDecoder().convert(collected).single as XmlElement).childElements.single;
-  }
-
-  static void _skip(XmlStartElementEvent start, Iterator<XmlEvent> events) {
-    var depth = start.isSelfClosing ? 0 : 1;
-    while (depth > 0 && events.moveNext()) {
-      final event = events.current;
-      if (event is XmlStartElementEvent && !event.isSelfClosing) depth++;
-      if (event is XmlEndElementEvent) depth--;
-    }
-  }
-
-  static String? _attribute(XmlStartElementEvent event, String ns, String local) {
-    for (final a in event.attributes) {
-      if (a.namespaceUri == ns && a.localName == local) return a.value;
-    }
-    return null;
-  }
-
   _Column _column(XmlElement e) {
     final props = _styles.merged('table-column', e.attr(Ns.table, 'style-name'), (s) => s.column);
     return _Column(
-      lengthPx(props['style:column-width']) ?? _defaultColumnWidth,
+      lengthPx(props['style:column-width']) ?? defaultColumnWidth,
       (e.attr(Ns.table, 'visibility') ?? 'visible') != 'visible',
       e.attr(Ns.table, 'default-cell-style-name'),
     );
   }
 
-  Sheet _finish(_SheetBuilder sheet, _View? view) {
-    final _SheetBuilder(:name, :columns, :rows, :truncated) = sheet;
-    if (rows.isEmpty) return Sheet(name);
-    final used = math.min(_maxColumns, rows.fold(0, (n, r) => math.max(n, r.lastContent + 1)));
-    final visibleColumns = [
-      for (var c = 0; c < used; c++)
-        if (c >= columns.length || !columns[c].hidden) c,
-    ];
-    final visibleRows = [
-      for (var r = 0; r < rows.length; r++)
-        if (!rows[r].hidden) r,
-    ];
-    final frozenColumns = visibleColumns.where((c) => c < (view?.frozenColumns ?? 0)).length;
-    final frozenRows = visibleRows.where((r) => r < (view?.frozenRows ?? 0)).length;
-
-    int visibleBetween(List<int> visible, int from, int to) {
-      var n = 0;
-      for (final i in visible) {
-        if (i >= to) break;
-        if (i >= from) n++;
-      }
-      return n;
-    }
-
-    final shared = <_Row, List<GridCell?>>{};
-    final out = <List<GridCell?>>[];
-    for (final r in visibleRows) {
-      final row = rows[r];
-      final cached = row.rowSpans ? null : shared[row];
-      if (cached != null) {
-        out.add(cached);
-        continue;
-      }
-      final cells = List<GridCell?>.filled(visibleColumns.length, null, growable: true);
-      for (final (i, c) in visibleColumns.indexed) {
-        final cell = c < row.cells.length ? row.cells[c] : null;
-        if (cell == null) continue;
-        if (cell.rowSpan == 1 && cell.columnSpan == 1) {
-          cells[i] = cell;
-          continue;
-        }
-        cells[i] = GridCell(
-          paragraphs: cell.paragraphs,
-          kind: cell.kind,
-          style: cell.style,
-          rowSpan: math.max(1, visibleBetween(visibleRows, r, r + cell.rowSpan)),
-          columnSpan: math.max(1, visibleBetween(visibleColumns, c, c + cell.columnSpan)),
-        );
-      }
-      while (cells.isNotEmpty && cells.last == null) {
-        cells.removeLast();
-      }
-      out.add(cells);
-      if (!row.rowSpans) shared[row] = cells;
-    }
-    _splitAtFrozen(out, frozenRows, frozenColumns);
-    return Sheet(
-      name,
-      columnWidths: [for (final c in visibleColumns) c < columns.length ? columns[c].width : _defaultColumnWidth],
-      rowHeights: [for (final r in visibleRows) rows[r].height],
-      columnNumbers: visibleColumns,
-      rowNumbers: visibleRows,
-      rows: out,
-      frozenRows: frozenRows,
-      frozenColumns: frozenColumns,
-      truncated: truncated,
-    );
-  }
-
-  _Row _row(XmlElement e, List<_Column> columns) {
+  SheetRow _row(XmlElement e, List<_Column> columns) {
     final props = _styles.merged('table-row', e.attr(Ns.table, 'style-name'), (s) => s.row);
     final rowStyle = e.attr(Ns.table, 'default-cell-style-name');
     final cells = <GridCell?>[];
@@ -297,7 +146,7 @@ class SheetReader {
       if (!covered && !c.isA(Ns.table, 'table-cell')) continue;
       final repeat = _count(c, 'number-columns-repeated');
       final cellStyle = c.attr(Ns.table, 'style-name');
-      for (var i = 0; i < repeat && cells.length < _maxColumns; i++) {
+      for (var i = 0; i < repeat && cells.length < maxSheetColumns; i++) {
         final index = cells.length;
         if (covered) {
           cells.add(null);
@@ -314,8 +163,8 @@ class SheetReader {
     while (cells.isNotEmpty && cells.last == null) {
       cells.removeLast();
     }
-    return _Row(
-      lengthPx(props['style:row-height']) ?? _defaultRowHeight,
+    return SheetRow(
+      lengthPx(props['style:row-height']) ?? defaultRowHeight,
       (e.attr(Ns.table, 'visibility') ?? 'visible') != 'visible',
       cells,
       lastContent,
@@ -347,8 +196,8 @@ class SheetReader {
       paragraphs: empty ? const [] : paragraphs,
       kind: type == null || type == 'string' ? CellKind.text : CellKind.number,
       style: style,
-      rowSpan: math.min(rowSpan, _maxRows),
-      columnSpan: math.min(columnSpan, _maxColumns),
+      rowSpan: math.min(rowSpan, maxSheetRows),
+      columnSpan: math.min(columnSpan, maxSheetColumns),
     );
   }
 
@@ -455,53 +304,5 @@ class SheetReader {
       break;
     }
     return (views, active);
-  }
-
-  static void _splitAtFrozen(List<List<GridCell?>> rows, int frozenRows, int frozenColumns) {
-    final copied = <int>{};
-    void place(int r, int c, GridCell cell) {
-      if (r >= rows.length) return;
-      if (copied.add(r)) rows[r] = List<GridCell?>.of(rows[r]);
-      final cells = rows[r];
-      while (cells.length <= c) {
-        cells.add(null);
-      }
-      cells[c] = cell;
-    }
-
-    for (var r = 0; r < rows.length; r++) {
-      _split(rows, r, frozenRows, frozenColumns, place);
-    }
-  }
-
-  static void _split(
-    List<List<GridCell?>> rows,
-    int r,
-    int frozenRows,
-    int frozenColumns,
-    void Function(int, int, GridCell) place,
-  ) {
-    for (var c = 0; c < rows[r].length; c++) {
-      final cell = rows[r][c];
-      if (cell == null) continue;
-      final crossesColumns = c < frozenColumns && c + cell.columnSpan > frozenColumns;
-      final crossesRows = r < frozenRows && r + cell.rowSpan > frozenRows;
-      if (!crossesColumns && !crossesRows) continue;
-      final columns = crossesColumns ? frozenColumns - c : cell.columnSpan;
-      final rowCount = crossesRows ? frozenRows - r : cell.rowSpan;
-      GridCell piece(int rowSpan, int columnSpan, {bool content = false}) => GridCell(
-        paragraphs: content ? cell.paragraphs : const [],
-        kind: cell.kind,
-        style: cell.style,
-        rowSpan: rowSpan,
-        columnSpan: columnSpan,
-      );
-      place(r, c, piece(rowCount, columns, content: true));
-      if (crossesColumns) place(r, frozenColumns, piece(rowCount, cell.columnSpan - columns));
-      if (crossesRows) place(frozenRows, c, piece(cell.rowSpan - rowCount, columns));
-      if (crossesColumns && crossesRows) {
-        place(frozenRows, frozenColumns, piece(cell.rowSpan - rowCount, cell.columnSpan - columns));
-      }
-    }
   }
 }

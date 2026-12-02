@@ -170,31 +170,34 @@ class _SheetViewState extends State<SheetView> {
         final extraRows = math.max(0, ((constraints.maxHeight - shownHeight) / 17).ceil());
         return ColoredBox(
           color: _paper,
-          child: TableView.builder(
-            diagonalDragBehavior: DiagonalDragBehavior.free,
-            pinnedRowCount: 1 + sheet.frozenRows,
-            pinnedColumnCount: 1 + sheet.frozenColumns,
-            rowCount: 1 + heights.length + extraRows,
-            columnCount: 1 + widths.length + extraColumns,
-            columnBuilder: (i) => TableSpan(
-              extent: FixedTableSpanExtent(
-                i == 0
-                    ? _headerWidth
-                    : i <= widths.length
-                    ? math.max(4, widths[i - 1])
-                    : 86,
+          child: DefaultTextStyle(
+            style: const TextStyle(),
+            child: TableView.builder(
+              diagonalDragBehavior: DiagonalDragBehavior.free,
+              pinnedRowCount: 1 + sheet.frozenRows,
+              pinnedColumnCount: 1 + sheet.frozenColumns,
+              rowCount: 1 + heights.length + extraRows,
+              columnCount: 1 + widths.length + extraColumns,
+              columnBuilder: (i) => TableSpan(
+                extent: FixedTableSpanExtent(
+                  i == 0
+                      ? _headerWidth
+                      : i <= widths.length
+                      ? math.max(4, widths[i - 1])
+                      : 86,
+                ),
               ),
-            ),
-            rowBuilder: (i) => TableSpan(
-              extent: FixedTableSpanExtent(
-                i == 0
-                    ? _headerHeight
-                    : i <= heights.length
-                    ? math.max(4, heights[i - 1])
-                    : 17,
+              rowBuilder: (i) => TableSpan(
+                extent: FixedTableSpanExtent(
+                  i == 0
+                      ? _headerHeight
+                      : i <= heights.length
+                      ? math.max(4, heights[i - 1])
+                      : 17,
+                ),
               ),
+              cellBuilder: (context, vicinity) => _cell(vicinity.row, vicinity.column),
             ),
-            cellBuilder: (context, vicinity) => _cell(vicinity.row, vicinity.column),
           ),
         );
       },

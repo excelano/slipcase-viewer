@@ -3,7 +3,8 @@
 
 import 'dart:io';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:office_view/office_view.dart';
 
@@ -33,4 +34,22 @@ void main() {
       }
     });
   }
+
+  testWidgets('cell text looks the same whatever the app around the sheet', (tester) async {
+    tester.view.physicalSize = const Size(900, 600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final sheet = OoxmlPackage.read(File('test/corpus/sample-log.xlsx').readAsBytesSync()).readSheets().sheets.first;
+    Future<double> titleWidth(Widget host) async {
+      await tester.pumpWidget(host);
+      return tester
+          .renderObjectList<RenderParagraph>(find.byType(RichText))
+          .firstWhere((p) => p.text.toPlainText().startsWith('Spring Water'))
+          .getMaxIntrinsicWidth(double.infinity);
+    }
+
+    final bare = await titleWidth(Directionality(textDirection: TextDirection.ltr, child: SheetView(sheet: sheet)));
+    final themed = await titleWidth(MaterialApp(home: Scaffold(body: SheetView(sheet: sheet))));
+    expect(themed, bare);
+  });
 }
