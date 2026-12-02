@@ -60,4 +60,20 @@ void main() {
     );
     expect(themed, bare);
   });
+
+  testWidgets('text in a frozen column runs on past the freeze line', (tester) async {
+    tester.view.physicalSize = const Size(1100, 600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final sheet = OdfPackage.read(File('test/corpus/readings.ods').readAsBytesSync()).readSheets().sheets.first;
+    expect(sheet.frozenColumns, 1);
+    await tester.pumpWidget(Directionality(textDirection: TextDirection.ltr, child: SheetView(sheet: sheet)));
+    final pieces = tester
+        .renderObjectList<RenderParagraph>(find.byType(RichText))
+        .where((p) => p.text.toPlainText().startsWith('Harbour wall'))
+        .toList();
+    expect(pieces.length, greaterThan(1));
+    final starts = {for (final p in pieces) (p.localToGlobal(Offset.zero).dx * 100).round()};
+    expect(starts, hasLength(1));
+  });
 }

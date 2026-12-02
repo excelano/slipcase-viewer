@@ -28,6 +28,7 @@ class _Merge {
 class _RowLayout {
   final spills = <_Merge>[];
   final tooWide = <int>{};
+  final runOns = <int, ({int anchor, double offset})>{};
 }
 
 class SheetView extends StatefulWidget {
@@ -116,16 +117,25 @@ class _SheetViewState extends State<SheetView> {
         continue;
       }
       if (_align(cell) != TextAlign.left || cell.paragraphs.length > 1) continue;
+      bool free(int next) => (next >= cells.length || cells[next] == null) && !merged(next);
       final limit = c < sheet.frozenColumns ? sheet.frozenColumns : widths.length;
       var span = 1;
       var width = widths[c];
-      while (width < needed && c + span < limit) {
-        final next = c + span;
-        if ((next < cells.length && cells[next] != null) || merged(next)) break;
-        width += widths[next];
+      while (width < needed && c + span < limit && free(c + span)) {
+        width += widths[c + span];
         span++;
       }
       if (span > 1) layout.spills.add(_Merge(r, c, 1, span));
+      final start = c + span;
+      final offset = width;
+      var next = start;
+      while (width < needed && next < widths.length && free(next)) {
+        width += widths[next++];
+      }
+      if (next > start) {
+        layout.spills.add(_Merge(r, start, 1, next - start));
+        layout.runOns[start] = (anchor: c, offset: offset);
+      }
     }
     return layout;
   }
@@ -229,7 +239,10 @@ class _SheetViewState extends State<SheetView> {
     final anchorRow = merge?.row ?? r;
     final anchorColumn = merge?.column ?? c;
     final cell = sheet.cell(anchorRow, anchorColumn);
-    final child = _content(cell, anchorRow, anchorColumn, merge, grid);
+    final runOn = merge == null ? null : _layout(r).runOns[merge.column];
+    final child = runOn == null
+        ? _content(cell, anchorRow, anchorColumn, merge, grid)
+        : _runOn(sheet.cell(r, runOn.anchor)!, merge!, runOn.offset, grid);
     if (merge == null) return TableViewCell(child: child);
     return TableViewCell(
       rowMergeStart: merge.row + 1,
@@ -244,23 +257,78 @@ class _SheetViewState extends State<SheetView> {
       index < numbers.length ? numbers[index] : (numbers.isEmpty ? -1 : numbers.last) + index - numbers.length + 1;
 
   Widget _content(GridCell? cell, int r, int c, _Merge? merge, BorderSide grid) {
-    final style = cell?.style;
+    final spill = merge != null && !_merges.contains(merge);
+    final runsOn = _layout(r).runOns.containsKey(c + (merge?.columns ?? 1));
+    final box = _box(cell?.style, grid, openRight: spill || runsOn);
+    if (cell == null || cell.isEmpty) return box;
+    final tooWide = merge == null && _layout(r).tooWide.contains(c);
+    final text = _placed(cell, tooWide: tooWide);
+    final ownWidth = widget.sheet.columnWidths[c];
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        if (spill) ...[
+          Positioned(left: 0, top: 0, bottom: 0, width: ownWidth, child: box),
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(border: Border(right: runsOn ? BorderSide.none : grid, bottom: grid)),
+            ),
+          ),
+        ] else
+          box,
+        ClipRect(child: text),
+      ],
+    );
+  }
+
+  Widget _runOn(GridCell anchor, _Merge merge, double offset, BorderSide grid) {
+    final sheet = widget.sheet;
+    final end = merge.column + merge.columns;
+    final columns = [for (var c = merge.column; c < end; c++) c];
+    final lefts = [0.0];
+    for (final c in columns) {
+      lefts.add(lefts.last + sheet.columnWidths[c]);
+    }
+    return Stack(
+      fit: StackFit.expand,
+      clipBehavior: Clip.hardEdge,
+      children: [
+        for (final (i, c) in columns.indexed)
+          Positioned(
+            left: lefts[i],
+            top: 0,
+            bottom: 0,
+            width: lefts[i + 1] - lefts[i],
+            child: _box(sheet.cell(merge.row, c)?.style, grid, openRight: c < end - 1),
+          ),
+        Positioned(
+          left: -offset,
+          top: 0,
+          bottom: 0,
+          width: offset + lefts.last,
+          child: _placed(anchor, tooWide: false, linked: false),
+        ),
+      ],
+    );
+  }
+
+  Widget _box(CellStyle? style, BorderSide grid, {required bool openRight}) {
     BorderSide side(CellBorder? b, BorderSide fallback) =>
         b == null ? fallback : BorderSide(color: Color(b.color), width: math.max(1, b.width));
-    final spill = merge != null && !_merges.contains(merge);
-    final box = DecoratedBox(
+    return DecoratedBox(
       decoration: BoxDecoration(
         color: style?.background == null ? null : Color(style!.background!),
         border: Border(
           top: side(style?.top, BorderSide.none),
           left: side(style?.left, BorderSide.none),
-          right: side(style?.right, spill ? BorderSide.none : grid),
+          right: side(style?.right, openRight ? BorderSide.none : grid),
           bottom: side(style?.bottom, grid),
         ),
       ),
     );
-    if (cell == null || cell.isEmpty) return box;
-    final tooWide = merge == null && _layout(r).tooWide.contains(c);
+  }
+
+  Widget _placed(GridCell cell, {required bool tooWide, bool linked = true}) {
     final align = _align(cell);
     Widget text = Text.rich(
       tooWide ? TextSpan(text: '###', style: textStyleFor(cell.style.text)) : _text(cell),
@@ -283,26 +351,11 @@ class _SheetViewState extends State<SheetView> {
         child: text,
       ),
     );
-    final link = _firstLink(cell);
+    final link = linked ? _firstLink(cell) : null;
     if (link != null && widget.onLink != null) {
       text = GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => widget.onLink!(link), child: text);
     }
-    final ownWidth = widget.sheet.columnWidths[c];
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        if (spill) ...[
-          Positioned(left: 0, top: 0, bottom: 0, width: ownWidth, child: box),
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(border: Border(right: grid, bottom: grid)),
-            ),
-          ),
-        ] else
-          box,
-        ClipRect(child: text),
-      ],
-    );
+    return text;
   }
 
   static String? _firstLink(GridCell cell) {
