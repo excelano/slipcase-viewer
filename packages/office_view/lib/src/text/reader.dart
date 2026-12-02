@@ -60,6 +60,8 @@ class TextReader {
   final OdfPackage _package;
   final XmlDocument _content;
   final Styles _styles;
+
+  Styles get styles => _styles;
   final _notes = <Note>[];
   final _counters = <String, List<int>>{};
   final _outline = List<int>.filled(11, 0);
@@ -78,6 +80,13 @@ class TextReader {
       textWidth: _styles.textWidth(_firstMaster),
       base: _styles.paragraphText(null, const TextFormat()),
     );
+  }
+
+  List<Inline> inlines(XmlElement paragraph, TextFormat base) {
+    final line = _Line();
+    _inline(paragraph, base, null, line);
+    line.trimEnd();
+    return line.inlines;
   }
 
   List<Block> _blocks(XmlElement parent, _ListContext? list) {

@@ -19,14 +19,16 @@ class ContentPane extends StatelessWidget {
   final OpenedContainer opened;
   final void Function(BuildContext anchor) onOpenIn;
 
-  bool get _isOdfText {
+  static const _shownOdf = ['text', 'spreadsheet'];
+  static const _shownExtensions = ['.odt', '.ott', '.ods', '.ots'];
+
+  bool get _isShownOdf {
     final container = opened.container;
     final name = container.contentName.toLowerCase();
     final content = container.flyleaf['content'];
     final mediaType = content is Map ? content['media_type'] : null;
-    return name.endsWith('.odt') ||
-        name.endsWith('.ott') ||
-        (mediaType is String && mediaType.startsWith('${odfMediaPrefix}text'));
+    return _shownExtensions.any(name.endsWith) ||
+        (mediaType is String && _shownOdf.any((kind) => mediaType.startsWith('$odfMediaPrefix$kind')));
   }
 
   @override
@@ -44,7 +46,7 @@ class ContentPane extends StatelessWidget {
       );
     }
     final size = container.contentSize;
-    if (_isOdfText && size != null && size <= odfFileBytes) {
+    if (_isShownOdf && size != null && size <= odfFileBytes) {
       return _ContainedOdf(opened: opened, name: name, onOpenIn: onOpenIn);
     }
     return NoticeCard(name: name, size: size, message: l10n.contentNotShownHere, onOpenIn: onOpenIn);

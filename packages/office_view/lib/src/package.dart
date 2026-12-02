@@ -6,6 +6,8 @@ import 'dart:typed_data';
 
 import 'package:xml/xml.dart';
 
+import 'grid/model.dart';
+import 'grid/reader.dart';
 import 'meta.dart';
 import 'odf_xml.dart';
 import 'text/model.dart';
@@ -135,11 +137,16 @@ class OdfPackage {
     }
   }
 
-  XmlDocument? xmlPart(String name) {
+  String? textPart(String name) {
     final bytes = part(name);
-    if (bytes == null) return null;
+    return bytes == null ? null : utf8.decode(bytes, allowMalformed: true);
+  }
+
+  XmlDocument? xmlPart(String name) {
+    final text = textPart(name);
+    if (text == null) return null;
     try {
-      return XmlDocument.parse(utf8.decode(bytes, allowMalformed: true));
+      return XmlDocument.parse(text);
     } on XmlException catch (e) {
       throw OdfDamagedException('$name: ${e.message}');
     }
@@ -150,6 +157,13 @@ class OdfPackage {
     final content = xmlPart('content.xml');
     if (content == null) throw const OdfDamagedException('content.xml is missing');
     return TextReader(this, content, xmlPart('styles.xml')).read();
+  }
+
+  Workbook readSheets() {
+    if (kind != OdfKind.spreadsheet) throw StateError('not a spreadsheet: $mediaType');
+    final content = textPart('content.xml');
+    if (content == null) throw const OdfDamagedException('content.xml is missing');
+    return SheetReader(this, content, xmlPart('styles.xml'), xmlPart('settings.xml')).read();
   }
 }
 

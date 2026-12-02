@@ -48,3 +48,20 @@ String dump(FlowDocument doc) {
   }
   return out.toString();
 }
+
+String dumpSheet(Sheet sheet) {
+  final out = StringBuffer(
+    '${sheet.name}: ${sheet.rows.length}x${sheet.columnWidths.length} frozen ${sheet.frozenRows}/${sheet.frozenColumns}\n',
+  );
+  for (final (r, cells) in sheet.rows.indexed) {
+    final shown = [
+      for (final (c, cell) in cells.indexed)
+        if (cell != null && (!cell.isEmpty || cell.rowSpan > 1 || cell.columnSpan > 1))
+          '${columnLabel(sheet.columnNumbers[c])}${sheet.rowNumbers[r] + 1}'
+              '${cell.rowSpan > 1 || cell.columnSpan > 1 ? '(${cell.rowSpan}x${cell.columnSpan})' : ''}'
+              '=${cell.plainText}',
+    ];
+    if (shown.isNotEmpty) out.writeln('  ${shown.join(' | ')}');
+  }
+  return out.toString();
+}

@@ -192,4 +192,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get typeDuration => 'Dauer';
+
+  @override
+  String get emptySheet => 'Diese Tabelle ist leer';
+
+  @override
+  String sheetTruncated(int rows) {
+    final intl.NumberFormat rowsNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String rowsString = rowsNumberFormat.format(rows);
+
+    return 'Nur die ersten $rowsString Zeilen werden angezeigt';
+  }
 }

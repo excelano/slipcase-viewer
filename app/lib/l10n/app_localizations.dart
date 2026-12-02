@@ -409,6 +409,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'duration'**
   String get typeDuration;
+
+  /// No description provided for @emptySheet.
+  ///
+  /// In en, this message translates to:
+  /// **'This sheet is empty'**
+  String get emptySheet;
+
+  /// No description provided for @sheetTruncated.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the first {rows} rows are shown'**
+  String sheetTruncated(int rows);
 }
 
 class _AppLocalizationsDelegate

@@ -190,4 +190,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get typeDuration => 'duration';
+
+  @override
+  String get emptySheet => 'This sheet is empty';
+
+  @override
+  String sheetTruncated(int rows) {
+    final intl.NumberFormat rowsNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String rowsString = rowsNumberFormat.format(rows);
+
+    return 'Only the first $rowsString rows are shown';
+  }
 }

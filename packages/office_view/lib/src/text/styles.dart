@@ -16,6 +16,7 @@ class StyleDef {
       paragraph = _props(e, 'paragraph-properties'),
       cell = _props(e, 'table-cell-properties'),
       column = _props(e, 'table-column-properties'),
+      row = _props(e, 'table-row-properties'),
       table = _props(e, 'table-properties'),
       graphic = _props(e, 'graphic-properties');
 
@@ -27,6 +28,7 @@ class StyleDef {
   final Map<String, String> paragraph;
   final Map<String, String> cell;
   final Map<String, String> column;
+  final Map<String, String> row;
   final Map<String, String> table;
   final Map<String, String> graphic;
 

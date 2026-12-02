@@ -10,10 +10,8 @@ import '../fonts.dart';
 import 'model.dart';
 
 const _paper = Color(0xFFFFFFFF);
-const _ink = Color(0xFF000000);
 const _rule = Color(0xFFBDBDBD);
 const _defaultTextWidth = 624.0;
-const _pointToPixel = 4 / 3;
 final _space = RegExp(r'\s+');
 
 class FlowView extends StatelessWidget {
@@ -97,26 +95,7 @@ class _Page {
   final double scale;
   final ValueChanged<String>? onLink;
 
-  TextStyle textStyle(TextFormat f, {double? height}) {
-    final font = fontFor(f.family, f.kind);
-    final shifted = f.shift != Shift.none;
-    return TextStyle(
-      fontFamily: font.family,
-      package: font.package,
-      fontFamilyFallback: font.fallback,
-      fontSize: f.size * _pointToPixel * (shifted ? 0.7 : 1),
-      fontWeight: f.bold ? FontWeight.w700 : FontWeight.w400,
-      fontStyle: f.italic ? FontStyle.italic : FontStyle.normal,
-      color: f.color == null ? _ink : Color(f.color!),
-      backgroundColor: f.background == null ? null : Color(f.background!),
-      decoration: TextDecoration.combine([
-        if (f.underline) TextDecoration.underline,
-        if (f.strike) TextDecoration.lineThrough,
-      ]),
-      decorationColor: f.color == null ? _ink : Color(f.color!),
-      height: height,
-    );
-  }
+  TextStyle textStyle(TextFormat f, {double? height}) => textStyleFor(f, height: height);
 
   Widget block(Block block) => switch (block) {
     ParagraphBlock() => _ParagraphView(block, this),
@@ -154,7 +133,7 @@ class _Page {
       children: [
         SizedBox(
           width: 28,
-          child: Text(note.citation, style: textStyle(base).copyWith(fontSize: base.size * _pointToPixel * 0.8)),
+          child: Text(note.citation, style: textStyle(base).copyWith(fontSize: base.size * pointToPixel * 0.8)),
         ),
         Expanded(
           child: Column(
@@ -298,7 +277,7 @@ class _ParagraphViewState extends State<_ParagraphView> {
 
   InlineSpan _shifted(String text, TextFormat format) {
     final style = widget.page.textStyle(format);
-    final lift = format.size * _pointToPixel * (format.shift == Shift.superscript ? -0.35 : 0.15);
+    final lift = format.size * pointToPixel * (format.shift == Shift.superscript ? -0.35 : 0.15);
     return WidgetSpan(
       alignment: PlaceholderAlignment.baseline,
       baseline: TextBaseline.alphabetic,
@@ -447,7 +426,7 @@ class _TableView extends StatelessWidget {
           padding: EdgeInsets.all(math.min(cell.padding, 8)),
           decoration: BoxDecoration(
             color: cell.background == null ? null : Color(cell.background!),
-            border: cell.border ? Border.all(color: _ink, width: 0.5) : null,
+            border: cell.border ? Border.all(color: ink, width: 0.5) : null,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

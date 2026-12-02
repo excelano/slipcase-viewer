@@ -2,3 +2,4 @@ slipcase-viewer-SPEC.md
 .dart_tool/
 /dist/
 /ship.toml
+build/

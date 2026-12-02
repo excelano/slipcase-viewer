@@ -14,6 +14,7 @@ abstract final class Ns {
   static const xlink = 'http://www.w3.org/1999/xlink';
   static const dc = 'http://purl.org/dc/elements/1.1/';
   static const meta = 'urn:oasis:names:tc:opendocument:xmlns:meta:1.0';
+  static const config = 'urn:oasis:names:tc:opendocument:xmlns:config:1.0';
   static const manifest = 'urn:oasis:names:tc:opendocument:xmlns:manifest:1.0';
 }
 

@@ -9,6 +9,7 @@ import 'package:office_view/office_view.dart';
 import '../handoff.dart';
 import '../l10n/app_localizations.dart';
 import 'notice_card.dart';
+import 'workbook_view.dart';
 
 class OdfReader extends StatefulWidget {
   const OdfReader({super.key, required this.package, required this.name, required this.onOpenIn});
@@ -22,10 +23,13 @@ class OdfReader extends StatefulWidget {
 }
 
 class _OdfReaderState extends State<OdfReader> {
-  late final Future<FlowDocument>? _text =
-      widget.package.kind == OdfKind.text && !widget.package.passwordProtected
-      ? Isolate.run(widget.package.readText)
-      : null;
+  late final Future<Object>? _content = widget.package.passwordProtected
+      ? null
+      : switch (widget.package.kind) {
+          OdfKind.text => Isolate.run(widget.package.readText),
+          OdfKind.spreadsheet => Isolate.run(widget.package.readSheets),
+          _ => null,
+        };
 
   @override
   Widget build(BuildContext context) {
@@ -40,11 +44,11 @@ class _OdfReaderState extends State<OdfReader> {
       busy: busy,
       onOpenIn: busy ? null : widget.onOpenIn,
     );
-    final text = _text;
+    final content = _content;
     if (package.passwordProtected) return notice(title: l10n.passwordProtected);
-    if (text == null) return notice(message: l10n.contentNotShownHere);
-    return FutureBuilder<FlowDocument>(
-      future: text,
+    if (content == null) return notice(message: l10n.contentNotShownHere);
+    return FutureBuilder<Object>(
+      future: content,
       builder: (context, snapshot) {
         final error = snapshot.error;
         if (error != null) return notice(title: l10n.renderFailed, detail: '$error');
@@ -70,14 +74,18 @@ class _OdfReaderState extends State<OdfReader> {
               ),
             ),
             Expanded(
-              child: SelectionArea(
-                child: FlowView(
-                  document: document,
-                  onLink: openLink,
-                  notesTitle: l10n.notes,
-                  backdrop: scheme.surfaceContainerHighest,
+              child: switch (document) {
+                Workbook() => WorkbookView(workbook: document),
+                FlowDocument() => SelectionArea(
+                  child: FlowView(
+                    document: document,
+                    onLink: openLink,
+                    notesTitle: l10n.notes,
+                    backdrop: scheme.surfaceContainerHighest,
+                  ),
                 ),
-              ),
+                _ => throw StateError('unexpected reading model ${document.runtimeType}'),
+              },
             ),
           ],
         );

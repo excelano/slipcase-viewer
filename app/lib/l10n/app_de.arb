@@ -51,5 +51,7 @@
   "odfSpreadsheet": "OpenDocument-Tabelle",
   "odfPresentation": "OpenDocument-Präsentation",
   "notes": "Anmerkungen",
-  "typeDuration": "Dauer"
+  "typeDuration": "Dauer",
+  "emptySheet": "Diese Tabelle ist leer",
+  "sheetTruncated": "Nur die ersten {rows} Zeilen werden angezeigt"
 }

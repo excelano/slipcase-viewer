@@ -9,6 +9,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  two_dimensional_scrollables: ^0.5.7
   xml: ^7.1.0
 
 dev_dependencies:

@@ -87,5 +87,15 @@
   "odfSpreadsheet": "OpenDocument spreadsheet",
   "odfPresentation": "OpenDocument presentation",
   "notes": "Notes",
-  "typeDuration": "duration"
+  "typeDuration": "duration",
+  "emptySheet": "This sheet is empty",
+  "sheetTruncated": "Only the first {rows} rows are shown",
+  "@sheetTruncated": {
+    "placeholders": {
+      "rows": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  }
 }

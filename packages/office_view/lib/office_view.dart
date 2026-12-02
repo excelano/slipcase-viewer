@@ -2,6 +2,8 @@
 // Built with AI assistance (Claude, Anthropic)
 
 export 'src/fonts.dart' show registerFontLicenses;
+export 'src/grid/model.dart';
+export 'src/grid/sheet_view.dart' show SheetView;
 export 'src/meta.dart' show MetaField, MetaType, OdfMeta;
 export 'src/package.dart'
     show NotOdfException, OdfDamagedException, OdfKind, OdfLimits, OdfPackage, odfMediaPrefix;

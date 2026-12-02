@@ -3,10 +3,13 @@
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 
 import 'text/model.dart';
 
 const _package = 'office_view';
+const pointToPixel = 4 / 3;
+const ink = Color(0xFF000000);
 const _mono = ['Menlo', 'Courier New', 'Courier', 'monospace'];
 
 typedef FontChoice = ({String family, String? package, List<String>? fallback});
@@ -33,4 +36,25 @@ void registerFontLicenses() {
       yield LicenseEntryWithLineBreaks([font], text);
     }
   });
+}
+
+TextStyle textStyleFor(TextFormat f, {double? height}) {
+  final font = fontFor(f.family, f.kind);
+  final color = f.color == null ? ink : Color(f.color!);
+  return TextStyle(
+    fontFamily: font.family,
+    package: font.package,
+    fontFamilyFallback: font.fallback,
+    fontSize: f.size * pointToPixel * (f.shift == Shift.none ? 1 : 0.7),
+    fontWeight: f.bold ? FontWeight.w700 : FontWeight.w400,
+    fontStyle: f.italic ? FontStyle.italic : FontStyle.normal,
+    color: color,
+    backgroundColor: f.background == null ? null : Color(f.background!),
+    decoration: TextDecoration.combine([
+      if (f.underline) TextDecoration.underline,
+      if (f.strike) TextDecoration.lineThrough,
+    ]),
+    decorationColor: color,
+    height: height,
+  );
 }
