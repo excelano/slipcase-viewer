@@ -1,9 +1,12 @@
-# The listing copy ship-appstore pushes to the App Store on every release.
-# Edit here, not in App Store Connect.
+# The listing copy ship-winstore pushes to the Microsoft Store and
+# ship-appstore to the App Store on every release. Edit here, not in Partner
+# Center or App Store Connect.
 #
-# Limits, counted in characters: description 4,000, apple.name and
-# apple.subtitle 30, apple.promotional-text 170, apple.keywords 100 including
-# the commas, apple-review-notes 4,000.
+# Limits, counted in characters: description 4,000 (Apple's; the Microsoft
+# Store allows 10,000), microsoft.short-description 500, microsoft.features
+# 20 of 200, microsoft.keywords 7 of 30, microsoft-review-notes 2,000,
+# apple.name and apple.subtitle 30, apple.promotional-text 170,
+# apple.keywords 100 including the commas, apple-review-notes 4,000.
 #
 # German terms are the app's own, from app/lib/l10n/app_de.arb.
 
@@ -13,6 +16,14 @@ Slipcase Viewer is a read-only viewer for Slipcase containers (.slpc) and OpenDo
 The app registers as a viewer for those file types, so a file opens in it from Files, Mail or the share sheet. Its start screen also has a Choose a file button. Any .odt, .ods or .odp file saved from LibreOffice, Collabora or Google Docs works. A sample container is at https://excelano.com/slipcase/quarterly-report.pdf.slpc: the viewer checks it, shows the PDF inside, and the info button shows its flyleaf (the metadata the container carries). Open in… hands the PDF to another app.
 
 The info button at the top right shows the document's metadata: a container's flyleaf, or an OpenDocument file's title, author, dates and statistics. Nothing is ever written back to the file.
+"""
+
+microsoft-review-notes = """
+Slipcase Viewer is a read-only viewer for Slipcase containers (.slpc) and OpenDocument files (.odt text documents, .ods spreadsheets and .odp presentations). It has no account, no sign-in and no network access.
+
+The package registers the app under Open with for .slpc, .odt, .ods and .odp files and does not make itself the default for any of them. Its start screen also has a Choose a file button. Any .odt, .ods or .odp file saved from LibreOffice, Collabora or Google Docs works. A sample container is at https://excelano.com/slipcase/quarterly-report.pdf.slpc: the viewer checks it and shows the PDF inside beside its flyleaf (the metadata the container carries). Open in… hands the PDF to the application Windows opens PDF files with.
+
+Nothing is ever written back to a file.
 """
 
 [locales."de-de"]
@@ -41,6 +52,53 @@ subtitle = "Slipcase und OpenDocument"
 promotional-text = "Öffnen Sie .odt-, .ods-, .odp- und .slpc-Dateien auf dem iPhone und dem iPad und sehen Sie das Dokument zusammen mit seinen Metadaten."
 keywords = "odt,ods,odp,opendocument,libreoffice,slpc,metadaten,textdokument,tabelle,präsentation,betrachter"
 
+[locales."de-de".microsoft]
+name = "Slipcase Viewer"
+description = """
+Slipcase Viewer zeigt Slipcase-Container und OpenDocument-Dateien unter Windows: das Dokument selbst und daneben das, was es über sich sagt.
+
+Ein Textdokument (.odt) aus LibreOffice, Collabora oder Google Docs lesen Sie als Leseansicht mit Überschriften, Listen, Tabellen, Bildern, Fußnoten und Links. Eine Tabelle (.ods) erscheint mit ihren Blättern, fixierten Zeilen und Spalten, Formaten und verbundenen Zellen, die Zahlen so formatiert, wie sie gespeichert wurden. Eine Präsentation (.odp) zeigt eine Folie nach der anderen, mit ihren Notizen.
+
+Ein Slipcase-Container ist eine Datei, die ein Dokument zusammen mit seinen Metadaten trägt, dem Flyleaf. Der Viewer prüft den Container und zeigt das Flyleaf als Baum oder als Quelltext neben dem Dokument darin: einer OpenDocument-, PDF-, Word-, Excel- oder PowerPoint-Datei, einem Bild, Audio oder Video, Text oder CSV. Alles andere übergibt er mit „Öffnen in …“ an das Programm, mit dem Windows die Datei öffnet.
+
+Zu einer OpenDocument-Datei zeigt er Titel, Autor, Daten, Statistik und benutzerdefinierte Eigenschaften aus ihren Metadaten.
+
+ÖFFNEN MIT
+
+Der Viewer erscheint im Explorer unter „Öffnen mit“ für .slpc-, .odt-, .ods- und .odp-Dateien und macht sich für keine davon zum Standard. Das Programm, mit dem Sie diese Dateien bisher öffnen, bleibt dasselbe.
+
+NUR LESEN
+
+Der Viewer verändert nichts. Er schreibt nie in eine Datei zurück, hat kein Konto, keinen Server, keine Analyse und keinen Netzwerkzugriff.
+
+Kostenlos, quelloffen, auf Deutsch und Englisch.
+"""
+short-description = """
+Slipcase Viewer zeigt Slipcase-Container und OpenDocument-Dateien (.odt, .ods, .odp) zusammen mit ihren Metadaten. Er erscheint im Explorer unter „Öffnen mit“, ohne sich zum Standard zu machen, und verändert nie eine Datei.
+
+Kein Konto, kein Server, kein Netzwerkzugriff.
+"""
+features = [
+  "Textdokumente (.odt) als Leseansicht mit Überschriften, Listen, Tabellen, Bildern, Fußnoten und Links.",
+  "Tabellen (.ods) mit Blättern, fixierten Zeilen und Spalten, Formaten und verbundenen Zellen.",
+  "Präsentationen (.odp) Folie für Folie, mit ihren Notizen.",
+  "Slipcase-Container geprüft, mit dem Flyleaf als Baum oder als Quelltext neben dem Dokument.",
+  "In Containern: OpenDocument, PDF, Word, Excel, PowerPoint, Bilder, Audio, Video, Text und CSV.",
+  "Titel, Autor, Daten, Statistik und benutzerdefinierte Eigenschaften einer OpenDocument-Datei.",
+  "Unter „Öffnen mit“ im Explorer, ohne sich zum Standard zu machen.",
+  "Nur lesen: schreibt nie in eine Datei zurück.",
+  "Kein Konto, kein Server, keine Analyse, kein Netzwerkzugriff.",
+]
+keywords = [
+  "OpenDocument",
+  "ODT",
+  "ODS",
+  "ODP",
+  "LibreOffice",
+  "Slipcase",
+  "Metadaten",
+]
+
 [locales."en-us"]
 website = "https://excelano.com/slipcase-viewer/"
 privacy = "https://excelano.com/legal/#slipcase-viewer"
@@ -66,3 +124,50 @@ name = "Slipcase Viewer"
 subtitle = "Slipcase & OpenDocument files"
 promotional-text = "Open .odt, .ods, .odp and .slpc files on iPhone and iPad, and see the document together with its metadata."
 keywords = "odt,ods,odp,opendocument,libreoffice,slpc,metadata,spreadsheet,presentation,viewer,openoffice"
+
+[locales."en-us".microsoft]
+name = "Slipcase Viewer"
+description = """
+Slipcase Viewer opens Slipcase containers and OpenDocument files on Windows, and shows the document beside what it says about itself.
+
+A text document (.odt) from LibreOffice, Collabora or Google Docs reads as a reading view with its headings, lists, tables, pictures, footnotes and links. A spreadsheet (.ods) shows its sheets, frozen rows and columns, formatting and merged cells, with numbers formatted as they were saved. A presentation (.odp) shows one slide at a time, with its speaker notes.
+
+A Slipcase container is one file that carries a document together with its metadata, the flyleaf. The viewer checks the container and shows the flyleaf as a tree or as its source, beside the document inside: an OpenDocument, PDF, Word, Excel or PowerPoint file, a picture, audio or video, text or CSV. Anything else it hands with Open in… to the application Windows opens it with.
+
+For an OpenDocument file it shows the title, author, dates, statistics and custom properties from the file's metadata.
+
+OPEN WITH
+
+The viewer appears under Open with in File Explorer for .slpc, .odt, .ods and .odp files, and makes itself the default for none of them. The application those files open in now stays the same.
+
+READ ONLY
+
+The viewer changes nothing. It never writes back to a file, and it has no account, no server, no analytics and no network access.
+
+Free, open source, in English and German.
+"""
+short-description = """
+Slipcase Viewer shows Slipcase containers and OpenDocument files (.odt, .ods, .odp) together with their metadata. It appears under Open with in File Explorer without making itself the default, and it never changes a file.
+
+No account, no server, no network access.
+"""
+features = [
+  "Text documents (.odt) as a reading view with headings, lists, tables, pictures, footnotes and links.",
+  "Spreadsheets (.ods) with their sheets, frozen rows and columns, formatting and merged cells.",
+  "Presentations (.odp) one slide at a time, with speaker notes.",
+  "Slipcase containers checked, with the flyleaf as a tree or as source beside the document.",
+  "Inside containers: OpenDocument, PDF, Word, Excel, PowerPoint, pictures, audio, video, text and CSV.",
+  "The title, author, dates, statistics and custom properties of an OpenDocument file.",
+  "Under Open with in File Explorer, without making itself the default.",
+  "Read only: never writes back to a file.",
+  "No account, no server, no analytics, no network access.",
+]
+keywords = [
+  "OpenDocument",
+  "ODT",
+  "ODS",
+  "ODP",
+  "LibreOffice",
+  "Slipcase",
+  "metadata",
+]
