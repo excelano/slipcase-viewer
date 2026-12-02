@@ -262,7 +262,7 @@ class _SheetViewState extends State<SheetView> {
     final box = _box(cell?.style, grid, openRight: spill || runsOn);
     if (cell == null || cell.isEmpty) return box;
     final tooWide = merge == null && _layout(r).tooWide.contains(c);
-    final text = _placed(cell, tooWide: tooWide);
+    final text = _placed(cell, tooWide: tooWide, openRight: runsOn);
     final ownWidth = widget.sheet.columnWidths[c];
     return Stack(
       fit: StackFit.expand,
@@ -328,7 +328,7 @@ class _SheetViewState extends State<SheetView> {
     );
   }
 
-  Widget _placed(GridCell cell, {required bool tooWide, bool linked = true}) {
+  Widget _placed(GridCell cell, {required bool tooWide, bool openRight = false, bool linked = true}) {
     final align = _align(cell);
     Widget text = Text.rich(
       tooWide ? TextSpan(text: '###', style: textStyleFor(cell.style.text)) : _text(cell),
@@ -337,7 +337,7 @@ class _SheetViewState extends State<SheetView> {
       overflow: TextOverflow.clip,
     );
     text = Padding(
-      padding: EdgeInsets.only(left: _padding + cell.style.indent, right: _padding),
+      padding: EdgeInsets.only(left: _padding + cell.style.indent, right: openRight ? 0 : _padding),
       child: Align(
         alignment: Alignment(switch (align) {
           TextAlign.right => 1,

@@ -75,5 +75,8 @@ void main() {
     expect(pieces.length, greaterThan(1));
     final starts = {for (final p in pieces) (p.localToGlobal(Offset.zero).dx * 100).round()};
     expect(starts, hasLength(1));
+    final columnEnd = pieces.first.localToGlobal(Offset.zero).dx - 3.5 + sheet.columnWidths[0];
+    final frozen = pieces.reduce((a, b) => a.size.width < b.size.width ? a : b);
+    expect(frozen.localToGlobal(Offset(frozen.size.width, 0)).dx, greaterThanOrEqualTo(columnEnd));
   });
 }
