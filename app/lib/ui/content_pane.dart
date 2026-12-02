@@ -19,8 +19,8 @@ class ContentPane extends StatelessWidget {
   final OpenedContainer opened;
   final void Function(BuildContext anchor) onOpenIn;
 
-  static const _shownOdf = ['text', 'spreadsheet'];
-  static const _shownExtensions = ['.odt', '.ott', '.ods', '.ots'];
+  static const _shownOdf = ['text', 'spreadsheet', 'presentation'];
+  static const _shownExtensions = ['.odt', '.ott', '.ods', '.ots', '.odp', '.otp'];
 
   bool get _isShownOdf {
     final container = opened.container;

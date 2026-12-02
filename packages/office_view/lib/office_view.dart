@@ -7,5 +7,7 @@ export 'src/grid/sheet_view.dart' show SheetView;
 export 'src/meta.dart' show MetaField, MetaType, OdfMeta;
 export 'src/package.dart'
     show NotOdfException, OdfDamagedException, OdfKind, OdfLimits, OdfPackage, odfMediaPrefix;
-export 'src/text/flow_view.dart' show FlowView;
+export 'src/slides/model.dart';
+export 'src/slides/slide_view.dart' show SlideView;
+export 'src/text/flow_view.dart' show BlockColumn, FlowView;
 export 'src/text/model.dart';

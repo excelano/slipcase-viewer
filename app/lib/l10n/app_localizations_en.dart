@@ -17,7 +17,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeBody =>
-      'Open a .slpc or .odt file from your mail or files app, or choose one here. The viewer shows the document and its metadata, and changes nothing.';
+      'Open a .slpc, .odt, .ods or .odp file from your mail or files app, or choose one here. The viewer shows the document and its metadata, and changes nothing.';
 
   @override
   String get chooseFile => 'Choose a file';
@@ -203,4 +203,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
     return 'Only the first $rowsString rows are shown';
   }
+
+  @override
+  String get noSlides => 'This presentation has no slides';
+
+  @override
+  String slideOf(int number, int count) {
+    return 'Slide $number of $count';
+  }
+
+  @override
+  String get hiddenSlide => 'hidden in the slide show';
+
+  @override
+  String get previousSlide => 'Previous slide';
+
+  @override
+  String get nextSlide => 'Next slide';
+
+  @override
+  String get speakerNotes => 'Speaker notes';
 }

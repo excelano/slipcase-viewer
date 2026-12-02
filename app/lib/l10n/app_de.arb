@@ -2,7 +2,7 @@
   "@@locale": "de",
   "appTitle": "Slipcase Viewer",
   "homeHeading": "Einen Slipcase-Container oder eine OpenDocument-Datei öffnen",
-  "homeBody": "Öffnen Sie eine .slpc- oder .odt-Datei aus Ihrer Mail- oder Dateien-App oder wählen Sie hier eine aus. Der Viewer zeigt das Dokument und seine Metadaten und verändert nichts.",
+  "homeBody": "Öffnen Sie eine .slpc-, .odt-, .ods- oder .odp-Datei aus Ihrer Mail- oder Dateien-App oder wählen Sie hier eine aus. Der Viewer zeigt das Dokument und seine Metadaten und verändert nichts.",
   "chooseFile": "Datei auswählen",
   "openIn": "Öffnen in …",
   "showMetadata": "Metadaten anzeigen",
@@ -53,5 +53,11 @@
   "notes": "Anmerkungen",
   "typeDuration": "Dauer",
   "emptySheet": "Diese Tabelle ist leer",
-  "sheetTruncated": "Nur die ersten {rows} Zeilen werden angezeigt"
+  "sheetTruncated": "Nur die ersten {rows} Zeilen werden angezeigt",
+  "noSlides": "Diese Präsentation enthält keine Folien",
+  "slideOf": "Folie {number} von {count}",
+  "hiddenSlide": "in der Bildschirmpräsentation ausgeblendet",
+  "previousSlide": "Vorherige Folie",
+  "nextSlide": "Nächste Folie",
+  "speakerNotes": "Notizen"
 }

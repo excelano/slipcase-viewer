@@ -9,6 +9,8 @@ import 'package:xml/xml.dart';
 import 'grid/model.dart';
 import 'grid/reader.dart';
 import 'meta.dart';
+import 'slides/model.dart';
+import 'slides/reader.dart';
 import 'odf_xml.dart';
 import 'text/model.dart';
 import 'text/reader.dart';
@@ -164,6 +166,13 @@ class OdfPackage {
     final content = textPart('content.xml');
     if (content == null) throw const OdfDamagedException('content.xml is missing');
     return SheetReader(this, content, xmlPart('styles.xml'), xmlPart('settings.xml')).read();
+  }
+
+  Deck readSlides() {
+    if (kind != OdfKind.presentation) throw StateError('not a presentation: $mediaType');
+    final content = xmlPart('content.xml');
+    if (content == null) throw const OdfDamagedException('content.xml is missing');
+    return SlideReader(this, content, xmlPart('styles.xml')).read();
   }
 }
 

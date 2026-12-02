@@ -2,7 +2,7 @@
   "@@locale": "en",
   "appTitle": "Slipcase Viewer",
   "homeHeading": "Open a Slipcase container or OpenDocument file",
-  "homeBody": "Open a .slpc or .odt file from your mail or files app, or choose one here. The viewer shows the document and its metadata, and changes nothing.",
+  "homeBody": "Open a .slpc, .odt, .ods or .odp file from your mail or files app, or choose one here. The viewer shows the document and its metadata, and changes nothing.",
   "chooseFile": "Choose a file",
   "openIn": "Open in…",
   "showMetadata": "Show metadata",
@@ -97,5 +97,17 @@
         "format": "decimalPattern"
       }
     }
-  }
+  },
+  "noSlides": "This presentation has no slides",
+  "slideOf": "Slide {number} of {count}",
+  "@slideOf": {
+    "placeholders": {
+      "number": {"type": "int"},
+      "count": {"type": "int"}
+    }
+  },
+  "hiddenSlide": "hidden in the slide show",
+  "previousSlide": "Previous slide",
+  "nextSlide": "Next slide",
+  "speakerNotes": "Speaker notes"
 }

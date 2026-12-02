@@ -18,7 +18,8 @@ class StyleDef {
       column = _props(e, 'table-column-properties'),
       row = _props(e, 'table-row-properties'),
       table = _props(e, 'table-properties'),
-      graphic = _props(e, 'graphic-properties');
+      graphic = _props(e, 'graphic-properties'),
+      drawingPage = _props(e, 'drawing-page-properties');
 
   final String family;
   final String? parent;
@@ -31,6 +32,7 @@ class StyleDef {
   final Map<String, String> row;
   final Map<String, String> table;
   final Map<String, String> graphic;
+  final Map<String, String> drawingPage;
 
   static Map<String, String> _props(XmlElement e, String local) =>
       e.child(Ns.style, local)?.attributeMap ?? const {};
@@ -131,7 +133,7 @@ class Styles {
   StyleDef? find(String family, String? name) =>
       name == null ? null : _automatic['$family:$name'] ?? _common['$family:$name'];
 
-  List<StyleDef> chain(String family, String? name) {
+  List<StyleDef> chain(String family, String? name, {String? defaults}) {
     final out = <StyleDef>[];
     final seen = <String>{};
     var current = find(family, name);
@@ -141,7 +143,7 @@ class Styles {
       if (parent == null || !seen.add(parent)) break;
       current = _common['$family:$parent'] ?? _automatic['$family:$parent'];
     }
-    final fallback = _defaults[family];
+    final fallback = _defaults[defaults ?? family];
     return [?fallback, ...out.reversed];
   }
 
@@ -177,8 +179,8 @@ class Styles {
     return f;
   }
 
-  ParagraphFormat paragraphFormat(String? styleName, TextFormat text) {
-    var p = const ParagraphFormat();
+  ParagraphFormat paragraphFormat(String? styleName, TextFormat text, {ParagraphFormat from = const ParagraphFormat()}) {
+    var p = from;
     for (final s in chain('paragraph', styleName)) {
       p = applyParagraph(p, s.paragraph, text.size);
     }
@@ -378,6 +380,9 @@ const _serifNames = [
 const _monoNames = ['mono', 'courier', 'consol', 'code', 'menlo', 'typewriter', 'fixed'];
 
 FontKind guessKind(String family, String? generic, String? pitch) {
+  final lower = family.toLowerCase();
+  if (_monoNames.any(lower.contains)) return FontKind.mono;
+  if (lower.contains('sans')) return FontKind.sans;
   switch (generic) {
     case 'roman':
       return FontKind.serif;

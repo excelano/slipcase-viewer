@@ -18,7 +18,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get homeBody =>
-      'Öffnen Sie eine .slpc- oder .odt-Datei aus Ihrer Mail- oder Dateien-App oder wählen Sie hier eine aus. Der Viewer zeigt das Dokument und seine Metadaten und verändert nichts.';
+      'Öffnen Sie eine .slpc-, .odt-, .ods- oder .odp-Datei aus Ihrer Mail- oder Dateien-App oder wählen Sie hier eine aus. Der Viewer zeigt das Dokument und seine Metadaten und verändert nichts.';
 
   @override
   String get chooseFile => 'Datei auswählen';
@@ -205,4 +205,24 @@ class AppLocalizationsDe extends AppLocalizations {
 
     return 'Nur die ersten $rowsString Zeilen werden angezeigt';
   }
+
+  @override
+  String get noSlides => 'Diese Präsentation enthält keine Folien';
+
+  @override
+  String slideOf(int number, int count) {
+    return 'Folie $number von $count';
+  }
+
+  @override
+  String get hiddenSlide => 'in der Bildschirmpräsentation ausgeblendet';
+
+  @override
+  String get previousSlide => 'Vorherige Folie';
+
+  @override
+  String get nextSlide => 'Nächste Folie';
+
+  @override
+  String get speakerNotes => 'Notizen';
 }

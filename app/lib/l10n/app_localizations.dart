@@ -113,7 +113,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeBody.
   ///
   /// In en, this message translates to:
-  /// **'Open a .slpc or .odt file from your mail or files app, or choose one here. The viewer shows the document and its metadata, and changes nothing.'**
+  /// **'Open a .slpc, .odt, .ods or .odp file from your mail or files app, or choose one here. The viewer shows the document and its metadata, and changes nothing.'**
   String get homeBody;
 
   /// No description provided for @chooseFile.
@@ -421,6 +421,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Only the first {rows} rows are shown'**
   String sheetTruncated(int rows);
+
+  /// No description provided for @noSlides.
+  ///
+  /// In en, this message translates to:
+  /// **'This presentation has no slides'**
+  String get noSlides;
+
+  /// No description provided for @slideOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Slide {number} of {count}'**
+  String slideOf(int number, int count);
+
+  /// No description provided for @hiddenSlide.
+  ///
+  /// In en, this message translates to:
+  /// **'hidden in the slide show'**
+  String get hiddenSlide;
+
+  /// No description provided for @previousSlide.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous slide'**
+  String get previousSlide;
+
+  /// No description provided for @nextSlide.
+  ///
+  /// In en, this message translates to:
+  /// **'Next slide'**
+  String get nextSlide;
+
+  /// No description provided for @speakerNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaker notes'**
+  String get speakerNotes;
 }
 
 class _AppLocalizationsDelegate

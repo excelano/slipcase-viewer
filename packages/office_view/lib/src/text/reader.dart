@@ -69,6 +69,8 @@ class TextReader {
   bool _started = false;
   bool _afterBreak = false;
   int _depth = 0;
+  TextFormat _base = const TextFormat();
+  ParagraphFormat _paragraphBase = const ParagraphFormat();
 
   FlowDocument read() {
     final body = _content.rootElement.child(Ns.office, 'body')?.child(Ns.office, 'text');
@@ -80,6 +82,17 @@ class TextReader {
       textWidth: _styles.textWidth(_firstMaster),
       base: _styles.paragraphText(null, const TextFormat()),
     );
+  }
+
+  List<Block> blocksIn(XmlElement parent, TextFormat base, ParagraphFormat paragraph) {
+    _base = base;
+    _paragraphBase = paragraph;
+    try {
+      return _blocks(parent, null);
+    } finally {
+      _base = const TextFormat();
+      _paragraphBase = const ParagraphFormat();
+    }
   }
 
   List<Inline> inlines(XmlElement paragraph, TextFormat base) {
@@ -128,7 +141,7 @@ class TextReader {
       if (local == 'frame') {
         _frame(e, line);
       } else {
-        _inline(e, _styles.paragraphText(null, const TextFormat()), null, line);
+        _inline(e, _styles.paragraphText(null, _base), null, line);
       }
       for (final i in line.inlines) {
         if (i is InlineImage) out.add(PictureBlock(i.image));
@@ -214,8 +227,8 @@ class TextReader {
 
   List<Block> _paragraph(XmlElement p, {ListLevel? level, String? label}) {
     final styleName = p.attr(Ns.text, 'style-name');
-    final base = _styles.paragraphText(styleName, const TextFormat());
-    var format = _styles.paragraphFormat(styleName, base);
+    final base = _styles.paragraphText(styleName, _base);
+    var format = _styles.paragraphFormat(styleName, base, from: _paragraphBase);
     int? heading;
     final line = _Line();
     if (p.isA(Ns.text, 'h')) {
@@ -362,7 +375,7 @@ class TextReader {
     final title = frame.child(Ns.svg, 'title')?.innerText.trim();
     final desc = frame.child(Ns.svg, 'desc')?.innerText.trim();
     final picture = Picture(
-      bytes: _image(frame),
+      bytes: image(frame),
       width: width,
       height: height,
       description: (title?.isNotEmpty ?? false) ? title : ((desc?.isNotEmpty ?? false) ? desc : null),
@@ -381,7 +394,7 @@ class TextReader {
     line.extras.add(PictureBlock(picture, align: align));
   }
 
-  Uint8List? _image(XmlElement frame) {
+  Uint8List? image(XmlElement frame) {
     for (final image in frame.childrenOf(Ns.draw, 'image')) {
       Uint8List? bytes;
       final binary = image.child(Ns.office, 'binary-data');

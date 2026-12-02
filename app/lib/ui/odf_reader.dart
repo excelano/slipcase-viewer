@@ -8,6 +8,7 @@ import 'package:office_view/office_view.dart';
 
 import '../handoff.dart';
 import '../l10n/app_localizations.dart';
+import 'deck_view.dart';
 import 'notice_card.dart';
 import 'workbook_view.dart';
 
@@ -28,6 +29,7 @@ class _OdfReaderState extends State<OdfReader> {
       : switch (widget.package.kind) {
           OdfKind.text => Isolate.run(widget.package.readText),
           OdfKind.spreadsheet => Isolate.run(widget.package.readSheets),
+          OdfKind.presentation => Isolate.run(widget.package.readSlides),
           _ => null,
         };
 
@@ -76,6 +78,7 @@ class _OdfReaderState extends State<OdfReader> {
             Expanded(
               child: switch (document) {
                 Workbook() => WorkbookView(workbook: document),
+                Deck() => DeckView(deck: document),
                 FlowDocument() => SelectionArea(
                   child: FlowView(
                     document: document,

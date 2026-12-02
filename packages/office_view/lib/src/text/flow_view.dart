@@ -88,6 +88,25 @@ class FlowView extends StatelessWidget {
   }
 }
 
+class BlockColumn extends StatelessWidget {
+  const BlockColumn({super.key, required this.blocks, this.onLink});
+
+  final List<Block> blocks;
+  final ValueChanged<String>? onLink;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final page = _Page(width: constraints.maxWidth, scale: 1, onLink: onLink);
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [for (final b in blocks) page.block(b)],
+      );
+    },
+  );
+}
+
 class _Page {
   const _Page({required this.width, required this.scale, required this.onLink});
 
