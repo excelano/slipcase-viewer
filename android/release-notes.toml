@@ -6,10 +6,10 @@ version = "0.1.1"
 
 [locales."en-US"]
 whats-new = """
-Maintenance release, with no visible changes on Android.
+The first version: open Slipcase containers, OpenDocument text documents and spreadsheets, and read them together with their metadata.
 """
 
 [locales."de-DE"]
 whats-new = """
-Wartungsversion ohne sichtbare Änderungen unter Android.
+Die erste Version: Slipcase-Container, OpenDocument-Textdokumente und -Tabellen öffnen und zusammen mit ihren Metadaten lesen.
 """
