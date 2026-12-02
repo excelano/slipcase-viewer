@@ -54,5 +54,9 @@ function Get-Shots {
     Shot '04-source' @("click $SOURCE") -Launch (Open 'harbour-survey.slpc')
 }
 
-Take-Shots -Launch (Open 'harbour-survey.slpc') -Process $PROCESS `
-    -Width $WIDTH -Height $HEIGHT -OutDir $OutDir -Lang $Lang -Reference:$Reference
+try {
+    Take-Shots -Launch (Open 'harbour-survey.slpc') -Process $PROCESS `
+        -Width $WIDTH -Height $HEIGHT -OutDir $OutDir -Lang $Lang -Reference:$Reference
+} finally {
+    Get-Process $PROCESS -ErrorAction SilentlyContinue | Stop-Process -Force
+}
