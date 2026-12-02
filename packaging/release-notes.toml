@@ -1,0 +1,15 @@
+# What this release tells the App Store it changed, in every listing
+# language. The version must match the release being shipped, or
+# ship-appstore stops.
+
+version = "0.1.0"
+
+[locales."de-de"]
+whats-new = """
+Die erste Version: Slipcase-Container, OpenDocument-Textdokumente und -Tabellen öffnen und zusammen mit ihren Metadaten lesen.
+"""
+
+[locales."en-us"]
+whats-new = """
+The first version: open Slipcase containers, OpenDocument text documents and spreadsheets, and read them together with their metadata.
+"""
