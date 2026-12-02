@@ -392,9 +392,6 @@ FontKind guessKind(String family, String? generic, String? pitch) {
       return FontKind.mono;
   }
   if (pitch == 'fixed') return FontKind.mono;
-  final name = family.toLowerCase();
-  if (_monoNames.any(name.contains)) return FontKind.mono;
-  if (name.contains('sans')) return FontKind.sans;
-  if (name.contains('serif') || _serifNames.any(name.contains)) return FontKind.serif;
+  if (lower.contains('serif') || _serifNames.any(lower.contains)) return FontKind.serif;
   return FontKind.sans;
 }

@@ -23,13 +23,15 @@ void main() {
   group('package', () {
     test('every corpus document is recognised by kind, and by its first bytes', () {
       for (final f in Directory('test/corpus').listSync().whereType<File>()) {
-        final bytes = f.readAsBytesSync();
-        final package = OdfPackage.read(bytes);
         final expected = switch (f.path.split('.').last) {
           'odt' => OdfKind.text,
           'ods' => OdfKind.spreadsheet,
-          _ => OdfKind.presentation,
+          'odp' => OdfKind.presentation,
+          _ => null,
         };
+        if (expected == null) continue;
+        final bytes = f.readAsBytesSync();
+        final package = OdfPackage.read(bytes);
         expect(package.kind, expected, reason: f.path);
         expect(OdfPackage.sniff(Uint8List.sublistView(bytes, 0, 128)), package.mediaType, reason: f.path);
       }

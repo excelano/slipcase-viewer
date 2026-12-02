@@ -442,7 +442,10 @@ class _TableView extends StatelessWidget {
       cells.add(
         Container(
           width: width,
-          padding: EdgeInsets.all(math.min(cell.padding, 8)),
+          padding: EdgeInsets.symmetric(
+            horizontal: math.min(cell.padding, 8),
+            vertical: math.min(cell.verticalPadding, 8),
+          ),
           decoration: BoxDecoration(
             color: cell.background == null ? null : Color(cell.background!),
             border: cell.border ? Border.all(color: ink, width: 0.5) : null,

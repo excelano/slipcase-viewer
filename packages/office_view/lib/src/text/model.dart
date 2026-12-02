@@ -205,7 +205,8 @@ class TableCellData {
     this.background,
     this.border = false,
     this.padding = 4,
-  });
+    double? verticalPadding,
+  }) : verticalPadding = verticalPadding ?? padding;
 
   final List<Block> blocks;
   final int span;
@@ -213,6 +214,7 @@ class TableCellData {
   final int? background;
   final bool border;
   final double padding;
+  final double verticalPadding;
 }
 
 final class PictureBlock extends Block {

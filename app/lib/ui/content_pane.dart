@@ -14,7 +14,7 @@ import '../l10n/app_localizations.dart';
 import '../opening.dart';
 import 'content_views.dart';
 import 'notice_card.dart';
-import 'odf_reader.dart';
+import 'document_reader.dart';
 
 class ContentPane extends StatelessWidget {
   const ContentPane({super.key, required this.opened, required this.onOpenIn});
@@ -78,7 +78,7 @@ class _RoutedContentState extends State<_RoutedContent> {
     final head = await contentHead(path);
     final kind = contentKind(container.contentName, mediaType is String ? mediaType : null, head);
     if (!_shown(kind)) return (kind: kind, file: null);
-    if (kind == ContentKind.odf) {
+    if (kind == ContentKind.odf || (kind == ContentKind.ooxml && !Platform.isIOS)) {
       final size = container.contentSize;
       return (kind: size != null && size <= odfFileBytes ? kind : ContentKind.other, file: null);
     }
@@ -87,11 +87,7 @@ class _RoutedContentState extends State<_RoutedContent> {
     return (kind: kind, file: await extractContent(path, name));
   }
 
-  static bool _shown(ContentKind kind) => switch (kind) {
-    ContentKind.other => false,
-    ContentKind.ooxml => Platform.isIOS,
-    _ => true,
-  };
+  static bool _shown(ContentKind kind) => kind != ContentKind.other;
 
   Widget _notice({String? message, String? title, String? detail, bool busy = false}) => NoticeCard(
     name: widget.name,
@@ -117,7 +113,11 @@ class _RoutedContentState extends State<_RoutedContent> {
             ? QuickLookView(file: file)
             : _notice(title: l10n.renderFailed);
         return switch ((route.kind, file)) {
-          (ContentKind.odf, _) => _ContainedOdf(opened: widget.opened, name: widget.name, onOpenIn: widget.onOpenIn),
+          (ContentKind.odf || ContentKind.ooxml, null) => _ContainedDocument(
+            opened: widget.opened,
+            name: widget.name,
+            onOpenIn: widget.onOpenIn,
+          ),
           (ContentKind.pdf || ContentKind.ooxml, final f?) when Platform.isIOS => QuickLookView(file: f),
           (ContentKind.pdf, final f?) => PdfContent(file: f),
           (ContentKind.image, final f?) => ImageContent(file: f, fallback: fallback),
@@ -135,25 +135,25 @@ class _RoutedContentState extends State<_RoutedContent> {
   }
 }
 
-class _ContainedOdf extends StatefulWidget {
-  const _ContainedOdf({required this.opened, required this.name, required this.onOpenIn});
+class _ContainedDocument extends StatefulWidget {
+  const _ContainedDocument({required this.opened, required this.name, required this.onOpenIn});
 
   final OpenedContainer opened;
   final String name;
   final void Function(BuildContext anchor) onOpenIn;
 
   @override
-  State<_ContainedOdf> createState() => _ContainedOdfState();
+  State<_ContainedDocument> createState() => _ContainedDocumentState();
 }
 
-class _ContainedOdfState extends State<_ContainedOdf> {
-  late final Future<OdfPackage> _package = _read(widget.opened.incoming.path);
+class _ContainedDocumentState extends State<_ContainedDocument> {
+  late final Future<Object> _package = _read(widget.opened.incoming.path);
 
-  static Future<OdfPackage> _read(String path) => Isolate.run(() {
+  static Future<Object> _read(String path) => Isolate.run(() {
     final file = File(path).openSync();
     try {
       final bytes = slpc.Container.fromFile(file, limits: viewerLimits).readContentBytes();
-      return OdfPackage.read(bytes);
+      return OdfPackage.sniff(bytes) != null ? OdfPackage.read(bytes) : OoxmlPackage.read(bytes);
     } finally {
       file.closeSync();
     }
@@ -162,12 +162,15 @@ class _ContainedOdfState extends State<_ContainedOdf> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return FutureBuilder<OdfPackage>(
+    return FutureBuilder<Object>(
       future: _package,
       builder: (context, snapshot) {
         final package = snapshot.data;
-        if (package != null) {
-          return OdfReader(package: package, name: widget.name, onOpenIn: widget.onOpenIn);
+        if (package is OdfPackage) {
+          return DocumentReader.odf(package: package, name: widget.name, onOpenIn: widget.onOpenIn);
+        }
+        if (package is OoxmlPackage) {
+          return DocumentReader.ooxml(package: package, name: widget.name, onOpenIn: widget.onOpenIn);
         }
         final error = snapshot.error;
         return NoticeCard(

@@ -2,6 +2,7 @@
 // Built with AI assistance (Claude, Anthropic)
 
 import 'dart:isolate';
+import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:office_view/office_view.dart';
@@ -12,34 +13,46 @@ import 'deck_view.dart';
 import 'notice_card.dart';
 import 'workbook_view.dart';
 
-class OdfReader extends StatefulWidget {
-  const OdfReader({super.key, required this.package, required this.name, required this.onOpenIn});
+class DocumentReader extends StatefulWidget {
+  DocumentReader.odf({super.key, required OdfPackage package, required this.name, required this.onOpenIn})
+    : thumbnail = package.thumbnail,
+      locked = package.passwordProtected,
+      _read = package.passwordProtected
+          ? null
+          : switch (package.kind) {
+              OdfKind.text => () => Isolate.run(package.readText),
+              OdfKind.spreadsheet => () => Isolate.run(package.readSheets),
+              OdfKind.presentation => () => Isolate.run(package.readSlides),
+              _ => null,
+            };
 
-  final OdfPackage package;
+  DocumentReader.ooxml({super.key, required OoxmlPackage package, required this.name, required this.onOpenIn})
+    : thumbnail = package.thumbnail,
+      locked = false,
+      _read = switch (package.kind) {
+        OoxmlKind.document => () => Isolate.run(package.readText),
+        _ => null,
+      };
+
   final String name;
   final void Function(BuildContext anchor) onOpenIn;
+  final Uint8List? thumbnail;
+  final bool locked;
+  final Future<Object> Function()? _read;
 
   @override
-  State<OdfReader> createState() => _OdfReaderState();
+  State<DocumentReader> createState() => _DocumentReaderState();
 }
 
-class _OdfReaderState extends State<OdfReader> {
-  late final Future<Object>? _content = widget.package.passwordProtected
-      ? null
-      : switch (widget.package.kind) {
-          OdfKind.text => Isolate.run(widget.package.readText),
-          OdfKind.spreadsheet => Isolate.run(widget.package.readSheets),
-          OdfKind.presentation => Isolate.run(widget.package.readSlides),
-          _ => null,
-        };
+class _DocumentReaderState extends State<DocumentReader> {
+  late final Future<Object>? _content = widget._read?.call();
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final package = widget.package;
     NoticeCard notice({String? title, String? message, String? detail, bool busy = false}) => NoticeCard(
       name: widget.name,
-      thumbnail: package.thumbnail,
+      thumbnail: widget.thumbnail,
       title: title,
       message: message,
       detail: detail,
@@ -47,7 +60,7 @@ class _OdfReaderState extends State<OdfReader> {
       onOpenIn: busy ? null : widget.onOpenIn,
     );
     final content = _content;
-    if (package.passwordProtected) return notice(title: l10n.passwordProtected);
+    if (widget.locked) return notice(title: l10n.passwordProtected);
     if (content == null) return notice(message: l10n.contentNotShownHere);
     return FutureBuilder<Object>(
       future: content,

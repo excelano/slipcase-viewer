@@ -9,7 +9,7 @@ import '../l10n/app_localizations.dart';
 import '../opening.dart';
 import 'content_pane.dart';
 import 'metadata_panel.dart';
-import 'odf_reader.dart';
+import 'document_reader.dart';
 import 'problem_view.dart';
 
 const _sideBySideWidth = 840.0;
@@ -87,7 +87,7 @@ class _DocumentPageState extends State<DocumentPage> {
             opened,
             title: slpc.displayName(widget.incoming.name),
             metadata: MetadataContent.odf(package, l10n),
-            body: OdfReader(
+            body: DocumentReader.odf(
               package: package,
               name: slpc.displayName(widget.incoming.name),
               onOpenIn: (anchor) => _openIn(opened, anchor),
