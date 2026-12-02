@@ -33,6 +33,14 @@ Future<void> openIn(Opened opened, {Rect? origin}) async {
   }
 }
 
+const _linkSchemes = {'http', 'https', 'mailto'};
+
+Future<void> openLink(String url) async {
+  final uri = Uri.tryParse(url);
+  if (uri == null || !_linkSchemes.contains(uri.scheme.toLowerCase())) return;
+  await launchUrl(uri, mode: LaunchMode.externalApplication);
+}
+
 Future<Directory> _handoffDirectory() async {
   final id = Random.secure().nextInt(1 << 32).toRadixString(16);
   return Directory('${(await outgoingDirectory()).path}/$id').create(recursive: true);

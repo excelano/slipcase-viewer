@@ -1,9 +1,10 @@
 // Author: David M. Anderson
 // Built with AI assistance (Claude, Anthropic)
 
+import 'package:office_view/office_view.dart';
 import 'package:toml/toml.dart';
 
-enum ValueType { table, array, string, integer, float, boolean, dateTime, date, time }
+enum ValueType { table, array, string, integer, float, boolean, dateTime, date, time, duration }
 
 class MetadataNode {
   MetadataNode({
@@ -33,6 +34,35 @@ class MetadataNode {
         children.any((c) => c.matches(q));
   }
 }
+
+class MetadataSection {
+  const MetadataSection(this.nodes, {this.title, this.subtitle});
+
+  final List<MetadataNode> nodes;
+  final String? title;
+  final String? subtitle;
+}
+
+MetadataNode metaNode(MetaField field) => MetadataNode(
+  label: field.name,
+  path: field.path,
+  type: switch (field.type) {
+    MetaType.group => ValueType.table,
+    MetaType.list => ValueType.array,
+    MetaType.string => ValueType.string,
+    MetaType.integer => ValueType.integer,
+    MetaType.float => ValueType.float,
+    MetaType.boolean => ValueType.boolean,
+    MetaType.date => ValueType.date,
+    MetaType.dateTime => ValueType.dateTime,
+    MetaType.duration => ValueType.duration,
+  },
+  value: field.value,
+  children: [for (final c in field.children) metaNode(c)],
+);
+
+String generatorLabel(String generator) =>
+    generator.split(r'$').first.trim().replaceFirst('/', ' ');
 
 class Profile {
   Profile(this.uri, this.version, this.node);

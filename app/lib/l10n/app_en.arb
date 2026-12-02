@@ -1,8 +1,8 @@
 {
   "@@locale": "en",
   "appTitle": "Slipcase Viewer",
-  "homeHeading": "Open a Slipcase container",
-  "homeBody": "Open a .slpc file from your mail or files app, or choose one here. The viewer shows the document and its flyleaf, and changes nothing.",
+  "homeHeading": "Open a Slipcase container or OpenDocument file",
+  "homeBody": "Open a .slpc or .odt file from your mail or files app, or choose one here. The viewer shows the document and its metadata, and changes nothing.",
   "chooseFile": "Choose a file",
   "openIn": "Open in…",
   "showMetadata": "Show metadata",
@@ -10,9 +10,15 @@
   "flyleaf": "Flyleaf",
   "contentNotShownHere": "This file can't be shown here yet. Open it in another app to read it.",
   "versionWarning": "This container declares Slipcase {version}, which this viewer doesn't know. It is shown as well as it can be.",
-  "@versionWarning": {"placeholders": {"version": {"type": "String"}}},
+  "@versionWarning": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "contentUnavailable": "The content file can't be shown.",
-  "notAContainer": "This isn't a Slipcase container",
+  "notAContainer": "This isn't a Slipcase container or OpenDocument file",
   "inaccessible": "The file couldn't be opened",
   "unreadable": "This container can't be read",
   "overLimit": "This file is too large to check safely",
@@ -27,13 +33,32 @@
   "copyFlyleaf": "Copy flyleaf",
   "copied": "Copied",
   "profileVersion": "version {version}",
-  "@profileVersion": {"placeholders": {"version": {"type": "String"}}},
+  "@profileVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "noMatches": "Nothing matches.",
   "onlyRequiredKeys": "The flyleaf holds only the two keys every container carries.",
   "handoffFailed": "The file couldn't be handed to another app: {reason}",
-  "@handoffFailed": {"placeholders": {"reason": {"type": "String"}}},
+  "@handoffFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "bytes": "{count, plural, =1{1 byte} other{{count} bytes}}",
-  "@bytes": {"placeholders": {"count": {"type": "int", "format": "decimalPattern"}}},
+  "@bytes": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "typeTable": "table",
   "typeArray": "array",
   "typeString": "string",
@@ -42,5 +67,25 @@
   "typeBoolean": "boolean",
   "typeDateTime": "date-time",
   "typeDate": "date",
-  "typeTime": "time"
+  "typeTime": "time",
+  "unreadableDocument": "This document can't be read",
+  "readingView": "Reading view",
+  "passwordProtected": "Password-protected documents aren't supported yet",
+  "renderFailed": "Couldn't render this document",
+  "noOdfMetadata": "This document carries no metadata.",
+  "metaUnreadable": "The document's metadata couldn't be read: {reason}",
+  "@metaUnreadable": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "customProperties": "Custom properties",
+  "copyMetaXml": "Copy meta.xml",
+  "odfText": "OpenDocument text",
+  "odfSpreadsheet": "OpenDocument spreadsheet",
+  "odfPresentation": "OpenDocument presentation",
+  "notes": "Notes",
+  "typeDuration": "duration"
 }

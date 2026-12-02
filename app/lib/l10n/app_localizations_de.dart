@@ -13,11 +13,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get appTitle => 'Slipcase Viewer';
 
   @override
-  String get homeHeading => 'Einen Slipcase-Container öffnen';
+  String get homeHeading =>
+      'Einen Slipcase-Container oder eine OpenDocument-Datei öffnen';
 
   @override
   String get homeBody =>
-      'Öffnen Sie eine .slpc-Datei aus Ihrer Mail- oder Dateien-App oder wählen Sie hier eine aus. Der Viewer zeigt das Dokument und sein Flyleaf und verändert nichts.';
+      'Öffnen Sie eine .slpc- oder .odt-Datei aus Ihrer Mail- oder Dateien-App oder wählen Sie hier eine aus. Der Viewer zeigt das Dokument und seine Metadaten und verändert nichts.';
 
   @override
   String get chooseFile => 'Datei auswählen';
@@ -48,7 +49,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Inhaltsdatei kann nicht angezeigt werden.';
 
   @override
-  String get notAContainer => 'Dies ist kein Slipcase-Container';
+  String get notAContainer =>
+      'Dies ist weder ein Slipcase-Container noch eine OpenDocument-Datei';
 
   @override
   String get inaccessible => 'Die Datei konnte nicht geöffnet werden';
@@ -148,4 +150,46 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get typeTime => 'Uhrzeit';
+
+  @override
+  String get unreadableDocument => 'Dieses Dokument kann nicht gelesen werden';
+
+  @override
+  String get readingView => 'Leseansicht';
+
+  @override
+  String get passwordProtected =>
+      'Passwortgeschützte Dokumente werden noch nicht unterstützt';
+
+  @override
+  String get renderFailed => 'Dieses Dokument konnte nicht dargestellt werden';
+
+  @override
+  String get noOdfMetadata => 'Dieses Dokument enthält keine Metadaten.';
+
+  @override
+  String metaUnreadable(String reason) {
+    return 'Die Metadaten des Dokuments konnten nicht gelesen werden: $reason';
+  }
+
+  @override
+  String get customProperties => 'Benutzerdefinierte Eigenschaften';
+
+  @override
+  String get copyMetaXml => 'meta.xml kopieren';
+
+  @override
+  String get odfText => 'OpenDocument-Text';
+
+  @override
+  String get odfSpreadsheet => 'OpenDocument-Tabelle';
+
+  @override
+  String get odfPresentation => 'OpenDocument-Präsentation';
+
+  @override
+  String get notes => 'Anmerkungen';
+
+  @override
+  String get typeDuration => 'Dauer';
 }

@@ -18,13 +18,17 @@ class ProblemView extends StatelessWidget {
     final theme = Theme.of(context);
     final (title, reason, flyleaf) = switch (opened) {
       NotSlipcase(:final reason, :final flyleafText) => (l10n.notAContainer, reason, flyleafText),
-      Unreadable(:final reason, :final overLimit) => (
-        overLimit ? l10n.overLimit : l10n.unreadable,
+      Unreadable(:final reason, :final overLimit, :final odf) => (
+        overLimit
+            ? l10n.overLimit
+            : odf
+            ? l10n.unreadableDocument
+            : l10n.unreadable,
         reason,
         null,
       ),
       Inaccessible(:final reason) => (l10n.inaccessible, reason, null),
-      OpenedContainer() => throw StateError('a container is not a problem'),
+      OpenedContainer() || OpenedOdf() => throw StateError('an opened document is not a problem'),
     };
     return ListView(
       padding: const EdgeInsets.all(24),

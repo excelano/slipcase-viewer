@@ -9,8 +9,35 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  xml: ^7.1.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+
+flutter:
+  assets:
+    - fonts/Carlito-OFL.txt
+    - fonts/Caladea-OFL.txt
+  fonts:
+    - family: Carlito
+      fonts:
+        - asset: fonts/Carlito-Regular.ttf
+        - asset: fonts/Carlito-Bold.ttf
+          weight: 700
+        - asset: fonts/Carlito-Italic.ttf
+          style: italic
+        - asset: fonts/Carlito-BoldItalic.ttf
+          weight: 700
+          style: italic
+    - family: Caladea
+      fonts:
+        - asset: fonts/Caladea-Regular.ttf
+        - asset: fonts/Caladea-Bold.ttf
+          weight: 700
+        - asset: fonts/Caladea-Italic.ttf
+          style: italic
+        - asset: fonts/Caladea-BoldItalic.ttf
+          weight: 700
+          style: italic

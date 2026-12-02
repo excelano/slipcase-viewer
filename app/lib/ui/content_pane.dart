@@ -1,83 +1,100 @@
 // Author: David M. Anderson
 // Built with AI assistance (Claude, Anthropic)
 
-import 'package:intl/intl.dart';
+import 'dart:io';
+import 'dart:isolate';
+
 import 'package:material_ui/material_ui.dart';
+import 'package:office_view/office_view.dart';
 import 'package:slpc/slpc.dart' as slpc;
 
 import '../l10n/app_localizations.dart';
-
-String formatSize(BuildContext context, int bytes) {
-  final l10n = AppLocalizations.of(context);
-  if (bytes < 1024) return l10n.bytes(bytes);
-  final locale = Localizations.localeOf(context).toString();
-  final number = NumberFormat('#,##0.#', locale);
-  const units = ['KB', 'MB', 'GB', 'TB'];
-  var value = bytes / 1024;
-  var unit = 0;
-  while (value >= 1024 && unit < units.length - 1) {
-    value /= 1024;
-    unit++;
-  }
-  return '${number.format(value)} ${units[unit]}';
-}
+import '../opening.dart';
+import 'notice_card.dart';
+import 'odf_reader.dart';
 
 class ContentPane extends StatelessWidget {
-  const ContentPane({super.key, required this.container, required this.onOpenIn});
+  const ContentPane({super.key, required this.opened, required this.onOpenIn});
 
-  final slpc.Container container;
+  final OpenedContainer opened;
   final void Function(BuildContext anchor) onOpenIn;
+
+  bool get _isOdfText {
+    final container = opened.container;
+    final name = container.contentName.toLowerCase();
+    final content = container.flyleaf['content'];
+    final mediaType = content is Map ? content['media_type'] : null;
+    return name.endsWith('.odt') ||
+        name.endsWith('.ott') ||
+        (mediaType is String && mediaType.startsWith('${odfMediaPrefix}text'));
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
+    final container = opened.container;
+    final name = slpc.displayName(container.contentName);
     final problem = container.contentProblem;
+    if (problem != null) {
+      return NoticeCard(
+        name: name,
+        size: container.contentSize,
+        title: l10n.contentUnavailable,
+        detail: problem,
+      );
+    }
     final size = container.contentSize;
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 440),
-          child: Card.outlined(
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.description_outlined, size: 48, color: theme.colorScheme.primary),
-                  const SizedBox(height: 12),
-                  SelectableText(
-                    slpc.displayName(container.contentName),
-                    style: theme.textTheme.titleMedium,
-                    textAlign: TextAlign.center,
-                  ),
-                  if (size != null) ...[
-                    const SizedBox(height: 4),
-                    Text(formatSize(context, size), style: theme.textTheme.bodySmall),
-                  ],
-                  const SizedBox(height: 16),
-                  if (problem == null) ...[
-                    Text(l10n.contentNotShownHere, textAlign: TextAlign.center),
-                    const SizedBox(height: 16),
-                    Builder(
-                      builder: (anchor) => FilledButton.icon(
-                        onPressed: () => onOpenIn(anchor),
-                        icon: const Icon(Icons.ios_share),
-                        label: Text(l10n.openIn),
-                      ),
-                    ),
-                  ] else ...[
-                    Text(l10n.contentUnavailable, style: theme.textTheme.titleSmall),
-                    const SizedBox(height: 4),
-                    SelectableText(problem, textAlign: TextAlign.center),
-                  ],
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
+    if (_isOdfText && size != null && size <= odfFileBytes) {
+      return _ContainedOdf(opened: opened, name: name, onOpenIn: onOpenIn);
+    }
+    return NoticeCard(name: name, size: size, message: l10n.contentNotShownHere, onOpenIn: onOpenIn);
+  }
+}
+
+class _ContainedOdf extends StatefulWidget {
+  const _ContainedOdf({required this.opened, required this.name, required this.onOpenIn});
+
+  final OpenedContainer opened;
+  final String name;
+  final void Function(BuildContext anchor) onOpenIn;
+
+  @override
+  State<_ContainedOdf> createState() => _ContainedOdfState();
+}
+
+class _ContainedOdfState extends State<_ContainedOdf> {
+  late final Future<OdfPackage> _package = _read(widget.opened.incoming.path);
+
+  static Future<OdfPackage> _read(String path) => Isolate.run(() {
+    final file = File(path).openSync();
+    try {
+      final bytes = slpc.Container.fromFile(file, limits: viewerLimits).readContentBytes();
+      return OdfPackage.read(bytes);
+    } finally {
+      file.closeSync();
+    }
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return FutureBuilder<OdfPackage>(
+      future: _package,
+      builder: (context, snapshot) {
+        final package = snapshot.data;
+        if (package != null) {
+          return OdfReader(package: package, name: widget.name, onOpenIn: widget.onOpenIn);
+        }
+        final error = snapshot.error;
+        return NoticeCard(
+          name: widget.name,
+          size: widget.opened.container.contentSize,
+          busy: error == null,
+          title: error == null ? null : l10n.renderFailed,
+          detail: error?.toString(),
+          onOpenIn: error == null ? null : widget.onOpenIn,
+        );
+      },
     );
   }
 }

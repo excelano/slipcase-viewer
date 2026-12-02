@@ -3,10 +3,13 @@
 
 import 'dart:io';
 
+import 'package:office_view/office_view.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:slpc/slpc.dart';
 
 const viewerLimits = Limits(flyleafBytes: 256 * 1024, contentBytes: 1024 * 1024 * 1024);
+
+const odfFileBytes = 256 * 1024 * 1024;
 
 class Incoming {
   const Incoming(this.path, this.name);
@@ -45,6 +48,12 @@ final class OpenedContainer extends Opened {
   }
 }
 
+final class OpenedOdf extends Opened {
+  const OpenedOdf(super.incoming, this.package);
+
+  final OdfPackage package;
+}
+
 final class NotSlipcase extends Opened {
   const NotSlipcase(super.incoming, this.reason, {this.flyleafText});
 
@@ -59,10 +68,11 @@ final class Inaccessible extends Opened {
 }
 
 final class Unreadable extends Opened {
-  const Unreadable(super.incoming, this.reason, {required this.overLimit});
+  const Unreadable(super.incoming, this.reason, {required this.overLimit, this.odf = false});
 
   final String reason;
   final bool overLimit;
+  final bool odf;
 }
 
 Future<Opened> open(Incoming incoming) async {
@@ -71,6 +81,23 @@ Future<Opened> open(Incoming incoming) async {
     file = await File(incoming.path).open();
   } on FileSystemException catch (e) {
     return Inaccessible(incoming, e.message);
+  }
+  final OdfPackage? odf;
+  try {
+    odf = await _readOdf(file);
+  } on NotOdfException catch (e) {
+    await file.close();
+    return Unreadable(incoming, e.reason, overLimit: false, odf: true);
+  } on _TooLarge {
+    await file.close();
+    return Unreadable(incoming, 'larger than $odfFileBytes bytes', overLimit: true, odf: true);
+  } on FileSystemException catch (e) {
+    await file.close();
+    return Inaccessible(incoming, e.message);
+  }
+  if (odf != null) {
+    await file.close();
+    return OpenedOdf(incoming, odf);
   }
   try {
     return OpenedContainer(incoming, Container.fromFile(file, limits: viewerLimits), file);
@@ -81,6 +108,17 @@ Future<Opened> open(Incoming incoming) async {
     await file.close();
     return Unreadable(incoming, e.reason, overLimit: e is LimitExceeded);
   }
+}
+
+class _TooLarge implements Exception {}
+
+Future<OdfPackage?> _readOdf(RandomAccessFile file) async {
+  final head = await file.read(128);
+  await file.setPosition(0);
+  if (OdfPackage.sniff(head) == null) return null;
+  final length = await file.length();
+  if (length > odfFileBytes) throw _TooLarge();
+  return OdfPackage.read(await file.read(length));
 }
 
 Future<Directory> _cacheRoot() async => getApplicationCacheDirectory();

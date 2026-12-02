@@ -9,6 +9,7 @@ import '../l10n/app_localizations.dart';
 import '../opening.dart';
 import 'content_pane.dart';
 import 'metadata_panel.dart';
+import 'odf_reader.dart';
 import 'problem_view.dart';
 
 const _sideBySideWidth = 840.0;
@@ -44,7 +45,7 @@ class _DocumentPageState extends State<DocumentPage> {
     }
   }
 
-  void _showSheet(slpc.Container container) {
+  void _showSheet(MetadataContent content) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -56,7 +57,7 @@ class _DocumentPageState extends State<DocumentPage> {
         minChildSize: 0.25,
         maxChildSize: 1,
         builder: (_, controller) =>
-            MetadataPanel(container: container, scrollController: controller),
+            MetadataPanel(content: content, scrollController: controller),
       ),
     );
   }
@@ -73,8 +74,25 @@ class _DocumentPageState extends State<DocumentPage> {
             body: const Center(child: CircularProgressIndicator()),
           );
         }
+        final l10n = AppLocalizations.of(context);
         return switch (opened) {
-          OpenedContainer(:final container) => _containerScaffold(opened, container),
+          OpenedContainer(:final container) => _documentScaffold(
+            opened,
+            title: slpc.displayName(container.contentName),
+            metadata: MetadataContent.flyleaf(container, l10n),
+            banner: container.versionRecognised ? null : l10n.versionWarning(container.version),
+            body: ContentPane(opened: opened, onOpenIn: (anchor) => _openIn(opened, anchor)),
+          ),
+          OpenedOdf(:final package) => _documentScaffold(
+            opened,
+            title: slpc.displayName(widget.incoming.name),
+            metadata: MetadataContent.odf(package, l10n),
+            body: OdfReader(
+              package: package,
+              name: slpc.displayName(widget.incoming.name),
+              onOpenIn: (anchor) => _openIn(opened, anchor),
+            ),
+          ),
           _ => Scaffold(
             appBar: AppBar(
               title: Text(slpc.displayName(widget.incoming.name)),
@@ -98,28 +116,30 @@ class _DocumentPageState extends State<DocumentPage> {
     );
   }
 
-  Widget _containerScaffold(OpenedContainer opened, slpc.Container container) {
+  Widget _documentScaffold(
+    Opened opened, {
+    required String title,
+    required MetadataContent metadata,
+    required Widget body,
+    String? banner,
+  }) {
     final l10n = AppLocalizations.of(context);
     final wide = MediaQuery.sizeOf(context).width >= _sideBySideWidth;
     final content = Column(
       children: [
-        if (!container.versionRecognised)
-          _Banner(icon: Icons.warning_amber, text: l10n.versionWarning(container.version)),
-        Expanded(
-          child: ContentPane(container: container, onOpenIn: (anchor) => _openIn(opened, anchor)),
-        ),
+        if (banner != null) _Banner(icon: Icons.warning_amber, text: banner),
+        Expanded(child: body),
       ],
     );
     return Scaffold(
       appBar: AppBar(
-        title: Text(slpc.displayName(container.contentName)),
+        title: Text(title),
         actions: [
           _openInButton(opened),
           IconButton(
             tooltip: wide && _panelOpen ? l10n.hideMetadata : l10n.showMetadata,
             icon: const Icon(Icons.info_outline),
-            onPressed: () =>
-                wide ? setState(() => _panelOpen = !_panelOpen) : _showSheet(container),
+            onPressed: () => wide ? setState(() => _panelOpen = !_panelOpen) : _showSheet(metadata),
           ),
         ],
       ),
@@ -128,7 +148,7 @@ class _DocumentPageState extends State<DocumentPage> {
               children: [
                 Expanded(child: content),
                 const VerticalDivider(width: 1),
-                SizedBox(width: 400, child: MetadataPanel(container: container)),
+                SizedBox(width: 400, child: MetadataPanel(content: metadata)),
               ],
             )
           : content,

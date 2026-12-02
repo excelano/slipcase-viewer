@@ -13,11 +13,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Slipcase Viewer';
 
   @override
-  String get homeHeading => 'Open a Slipcase container';
+  String get homeHeading => 'Open a Slipcase container or OpenDocument file';
 
   @override
   String get homeBody =>
-      'Open a .slpc file from your mail or files app, or choose one here. The viewer shows the document and its flyleaf, and changes nothing.';
+      'Open a .slpc or .odt file from your mail or files app, or choose one here. The viewer shows the document and its metadata, and changes nothing.';
 
   @override
   String get chooseFile => 'Choose a file';
@@ -47,7 +47,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contentUnavailable => 'The content file can\'t be shown.';
 
   @override
-  String get notAContainer => 'This isn\'t a Slipcase container';
+  String get notAContainer =>
+      'This isn\'t a Slipcase container or OpenDocument file';
 
   @override
   String get inaccessible => 'The file couldn\'t be opened';
@@ -147,4 +148,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get typeTime => 'time';
+
+  @override
+  String get unreadableDocument => 'This document can\'t be read';
+
+  @override
+  String get readingView => 'Reading view';
+
+  @override
+  String get passwordProtected =>
+      'Password-protected documents aren\'t supported yet';
+
+  @override
+  String get renderFailed => 'Couldn\'t render this document';
+
+  @override
+  String get noOdfMetadata => 'This document carries no metadata.';
+
+  @override
+  String metaUnreadable(String reason) {
+    return 'The document\'s metadata couldn\'t be read: $reason';
+  }
+
+  @override
+  String get customProperties => 'Custom properties';
+
+  @override
+  String get copyMetaXml => 'Copy meta.xml';
+
+  @override
+  String get odfText => 'OpenDocument text';
+
+  @override
+  String get odfSpreadsheet => 'OpenDocument spreadsheet';
+
+  @override
+  String get odfPresentation => 'OpenDocument presentation';
+
+  @override
+  String get notes => 'Notes';
+
+  @override
+  String get typeDuration => 'duration';
 }

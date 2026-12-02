@@ -30,6 +30,7 @@
                 <data android:mimeType="application/x.slipcase+zip"/>
                 <data android:mimeType="application/zip"/>
                 <data android:mimeType="application/octet-stream"/>
+                <data android:mimeType="application/vnd.oasis.opendocument.text"/>
             </intent-filter>
         </activity>
         <provider
@@ -49,6 +50,18 @@
         <intent>
             <action android:name="android.intent.action.VIEW"/>
             <data android:mimeType="*/*"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="https"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="http"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SENDTO"/>
+            <data android:scheme="mailto"/>
         </intent>
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>

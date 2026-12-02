@@ -107,13 +107,13 @@ abstract class AppLocalizations {
   /// No description provided for @homeHeading.
   ///
   /// In en, this message translates to:
-  /// **'Open a Slipcase container'**
+  /// **'Open a Slipcase container or OpenDocument file'**
   String get homeHeading;
 
   /// No description provided for @homeBody.
   ///
   /// In en, this message translates to:
-  /// **'Open a .slpc file from your mail or files app, or choose one here. The viewer shows the document and its flyleaf, and changes nothing.'**
+  /// **'Open a .slpc or .odt file from your mail or files app, or choose one here. The viewer shows the document and its metadata, and changes nothing.'**
   String get homeBody;
 
   /// No description provided for @chooseFile.
@@ -167,7 +167,7 @@ abstract class AppLocalizations {
   /// No description provided for @notAContainer.
   ///
   /// In en, this message translates to:
-  /// **'This isn\'t a Slipcase container'**
+  /// **'This isn\'t a Slipcase container or OpenDocument file'**
   String get notAContainer;
 
   /// No description provided for @inaccessible.
@@ -331,6 +331,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'time'**
   String get typeTime;
+
+  /// No description provided for @unreadableDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'This document can\'t be read'**
+  String get unreadableDocument;
+
+  /// No description provided for @readingView.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading view'**
+  String get readingView;
+
+  /// No description provided for @passwordProtected.
+  ///
+  /// In en, this message translates to:
+  /// **'Password-protected documents aren\'t supported yet'**
+  String get passwordProtected;
+
+  /// No description provided for @renderFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t render this document'**
+  String get renderFailed;
+
+  /// No description provided for @noOdfMetadata.
+  ///
+  /// In en, this message translates to:
+  /// **'This document carries no metadata.'**
+  String get noOdfMetadata;
+
+  /// No description provided for @metaUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'The document\'s metadata couldn\'t be read: {reason}'**
+  String metaUnreadable(String reason);
+
+  /// No description provided for @customProperties.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom properties'**
+  String get customProperties;
+
+  /// No description provided for @copyMetaXml.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy meta.xml'**
+  String get copyMetaXml;
+
+  /// No description provided for @odfText.
+  ///
+  /// In en, this message translates to:
+  /// **'OpenDocument text'**
+  String get odfText;
+
+  /// No description provided for @odfSpreadsheet.
+  ///
+  /// In en, this message translates to:
+  /// **'OpenDocument spreadsheet'**
+  String get odfSpreadsheet;
+
+  /// No description provided for @odfPresentation.
+  ///
+  /// In en, this message translates to:
+  /// **'OpenDocument presentation'**
+  String get odfPresentation;
+
+  /// No description provided for @notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get notes;
+
+  /// No description provided for @typeDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'duration'**
+  String get typeDuration;
 }
 
 class _AppLocalizationsDelegate

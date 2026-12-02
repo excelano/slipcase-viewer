@@ -2,6 +2,7 @@
 // Built with AI assistance (Claude, Anthropic)
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:office_view/office_view.dart';
 import 'package:slipcase_viewer/metadata.dart';
 import 'package:toml/toml.dart';
 
@@ -76,5 +77,27 @@ inner = { needle = "Haystack" }
     expect(deep.matches('haystack'), isTrue);
     expect(deep.matches('NEEDLE'), isTrue);
     expect(deep.matches('absent'), isFalse);
+  });
+
+  test('a generator shows as product and version, without its build tail', () {
+    expect(
+      generatorLabel(r'LibreOffice/26.8.3.1$Linux_X86_64 LibreOffice_project/680$Build-1'),
+      'LibreOffice 26.8.3.1',
+    );
+    expect(generatorLabel('Pandoc/3.1.11.1'), 'Pandoc 3.1.11.1');
+    expect(generatorLabel('MyWriter'), 'MyWriter');
+  });
+
+  test('ODF fields keep their names, paths and types in the tree', () {
+    final meta = OdfMeta.parse('''
+<office:document-meta xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"
+  xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<office:meta><dc:date>2026-11-20T08:00:00</dc:date>
+<meta:document-statistic meta:page-count="2"/></office:meta></office:document-meta>''');
+    final date = metaNode(meta.dublinCore.single);
+    expect((date.label, date.path, date.type), ('date', 'dc:date', ValueType.dateTime));
+    final stats = metaNode(meta.odf.single);
+    expect(stats.type, ValueType.table);
+    expect(stats.children.single.path, 'meta:document-statistic/@meta:page-count');
   });
 }

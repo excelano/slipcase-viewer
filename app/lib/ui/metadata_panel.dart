@@ -3,11 +3,79 @@
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:office_view/office_view.dart';
 import 'package:slpc/slpc.dart' as slpc;
 
 import '../l10n/app_localizations.dart';
 import '../metadata.dart';
 import 'source_view.dart';
+
+class MetadataContent {
+  const MetadataContent({
+    required this.header,
+    required this.sections,
+    required this.emptyNote,
+    required this.copySourceLabel,
+    this.source,
+    String? shownSource,
+    this.members = const [],
+  }) : shownSource = shownSource ?? source;
+
+  factory MetadataContent.flyleaf(slpc.Container container, AppLocalizations l10n) {
+    final outline = FlyleafOutline.of(container.flyleaf);
+    return MetadataContent(
+      header: 'Slipcase ${container.version} · ${slpc.displayName(container.contentName)}',
+      sections: [
+        MetadataSection(outline.general),
+        for (final p in outline.profiles)
+          MetadataSection(
+            p.fields.toList(),
+            title: p.title,
+            subtitle: p.version == null ? p.uri : '${p.uri} · ${l10n.profileVersion(p.version!)}',
+          ),
+      ],
+      emptyNote: l10n.onlyRequiredKeys,
+      copySourceLabel: l10n.copyFlyleaf,
+      source: container.flyleafText,
+      members: container.otherMembers,
+    );
+  }
+
+  factory MetadataContent.odf(OdfPackage package, AppLocalizations l10n) {
+    final meta = package.meta;
+    final kind = switch (package.kind) {
+      OdfKind.text => l10n.odfText,
+      OdfKind.spreadsheet => l10n.odfSpreadsheet,
+      OdfKind.presentation => l10n.odfPresentation,
+      OdfKind.other => 'OpenDocument',
+    };
+    final problem = package.metaProblem;
+    return MetadataContent(
+      header: meta?.generator == null ? kind : '$kind · ${generatorLabel(meta!.generator!)}',
+      sections: [
+        if (meta != null)
+          for (final (fields, title) in [
+            (meta.dublinCore, 'Dublin Core'),
+            (meta.odf, 'OpenDocument'),
+            (meta.custom, l10n.customProperties),
+          ])
+            if (fields.isNotEmpty) MetadataSection(fields.map(metaNode).toList(), title: title),
+      ],
+      emptyNote: problem == null ? l10n.noOdfMetadata : l10n.metaUnreadable(problem),
+      copySourceLabel: l10n.copyMetaXml,
+      source: meta?.source,
+      shownSource: meta?.indentedSource,
+    );
+  }
+
+  final String header;
+  final List<MetadataSection> sections;
+  final String emptyNote;
+  final String copySourceLabel;
+  final String? source;
+  final String? shownSource;
+  final List<String> members;
+}
 
 sealed class _Row {
   const _Row();
@@ -40,9 +108,9 @@ final class _MemberRow extends _Row {
 }
 
 class MetadataPanel extends StatefulWidget {
-  const MetadataPanel({super.key, required this.container, this.scrollController});
+  const MetadataPanel({super.key, required this.content, this.scrollController});
 
-  final slpc.Container container;
+  final MetadataContent content;
   final ScrollController? scrollController;
 
   @override
@@ -50,10 +118,8 @@ class MetadataPanel extends StatefulWidget {
 }
 
 class _MetadataPanelState extends State<MetadataPanel> {
-  late final FlyleafOutline _outline = FlyleafOutline.of(widget.container.flyleaf);
   late final Set<String> _expanded = {
-    for (final n in _outline.general) n.path,
-    for (final p in _outline.profiles) ...p.fields.map((c) => c.path),
+    for (final s in widget.content.sections) ...s.nodes.map((n) => n.path),
   };
   bool _source = false;
   String _query = '';
@@ -70,28 +136,19 @@ class _MetadataPanelState extends State<MetadataPanel> {
       }
     }
 
-    for (final node in _outline.general) {
-      add(node, 0);
-    }
-    for (final profile in _outline.profiles) {
+    for (final section in widget.content.sections) {
       final start = rows.length;
-      for (final child in profile.fields) {
-        add(child, 0);
+      for (final node in section.nodes) {
+        add(node, 0);
       }
-      if (_query.isEmpty || rows.length > start) {
-        final version = profile.version;
-        rows.insert(
-          start,
-          _SectionRow(
-            profile.title,
-            version == null ? profile.uri : '${profile.uri} · ${l10n.profileVersion(version)}',
-          ),
-        );
+      final title = section.title;
+      if (title != null && (_query.isEmpty || rows.length > start)) {
+        rows.insert(start, _SectionRow(title, section.subtitle));
       }
     }
     if (_query.isEmpty) {
-      if (rows.isEmpty) rows.add(_NoteRow(l10n.onlyRequiredKeys));
-      final members = widget.container.otherMembers;
+      if (rows.isEmpty) rows.add(_NoteRow(widget.content.emptyNote));
+      final members = widget.content.members;
       if (members.isNotEmpty) {
         rows.add(_SectionRow(l10n.otherMembers));
         rows.add(_NoteRow(l10n.otherMembersNote));
@@ -113,43 +170,53 @@ class _MetadataPanelState extends State<MetadataPanel> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final c = widget.container;
+    final content = widget.content;
+    final source = content.source;
     final header = Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 8, 4),
       child: Row(
         children: [
           Expanded(
             child: Text(
-              'Slipcase ${c.version} · ${slpc.displayName(c.contentName)}',
+              content.header,
               style: theme.textTheme.titleSmall,
               overflow: TextOverflow.ellipsis,
+              maxLines: 2,
             ),
           ),
-          IconButton(
-            tooltip: l10n.copyFlyleaf,
-            icon: const Icon(Icons.copy_all_outlined),
-            onPressed: () => _copy(c.flyleafText),
-          ),
+          if (source != null)
+            IconButton(
+              tooltip: content.copySourceLabel,
+              icon: const Icon(Icons.copy_all_outlined),
+              onPressed: () => _copy(source),
+            )
+          else
+            const SizedBox(height: 48),
         ],
       ),
     );
-    final toggle = Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: SegmentedButton<bool>(
-        segments: [
-          ButtonSegment(
-            value: false,
-            label: Text(l10n.tree),
-            icon: const Icon(Icons.account_tree_outlined),
+    final children = <Widget>[header];
+    if (source != null) {
+      children.add(
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: SegmentedButton<bool>(
+            segments: [
+              ButtonSegment(
+                value: false,
+                label: Text(l10n.tree),
+                icon: const Icon(Icons.account_tree_outlined),
+              ),
+              ButtonSegment(value: true, label: Text(l10n.source), icon: const Icon(Icons.code)),
+            ],
+            selected: {_source},
+            onSelectionChanged: (s) => setState(() => _source = s.single),
           ),
-          ButtonSegment(value: true, label: Text(l10n.source), icon: const Icon(Icons.code)),
-        ],
-        selected: {_source},
-        onSelectionChanged: (s) => setState(() => _source = s.single),
-      ),
-    );
-    final children = <Widget>[header, toggle, const SizedBox(height: 8)];
-    if (_source) {
+        ),
+      );
+      children.add(const SizedBox(height: 8));
+    }
+    if (_source && source != null) {
       return ListView(
         controller: widget.scrollController,
         padding: const EdgeInsets.only(bottom: 16),
@@ -157,26 +224,28 @@ class _MetadataPanelState extends State<MetadataPanel> {
           ...children,
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: SourceView(text: c.flyleafText),
+            child: SourceView(text: content.shownSource ?? source),
           ),
         ],
       );
     }
     final rows = _rows(l10n);
-    children.add(
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: TextField(
-          decoration: InputDecoration(
-            hintText: l10n.search,
-            prefixIcon: const Icon(Icons.search),
-            isDense: true,
-            border: const OutlineInputBorder(),
+    if (content.sections.any((s) => s.nodes.isNotEmpty)) {
+      children.add(
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: TextField(
+            decoration: InputDecoration(
+              hintText: l10n.search,
+              prefixIcon: const Icon(Icons.search),
+              isDense: true,
+              border: const OutlineInputBorder(),
+            ),
+            onChanged: (q) => setState(() => _query = q.trim()),
           ),
-          onChanged: (q) => setState(() => _query = q.trim()),
         ),
-      ),
-    );
+      );
+    }
     return ListView.builder(
       controller: widget.scrollController,
       padding: const EdgeInsets.only(bottom: 16),
@@ -239,6 +308,7 @@ class _MetadataPanelState extends State<MetadataPanel> {
     ValueType.dateTime => l10n.typeDateTime,
     ValueType.date => l10n.typeDate,
     ValueType.time => l10n.typeTime,
+    ValueType.duration => l10n.typeDuration,
   };
 }
 
