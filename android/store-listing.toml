@@ -13,11 +13,11 @@ privacy = "https://excelano.com/legal/#slipcase-viewer"
 
 [locales."en-US"]
 title = "Slipcase Viewer"
-short-description = "Open .odt, .ods and .slpc files and see each document with its metadata."
+short-description = "Open .odt, .ods, .odp and .slpc files and see each document with its metadata."
 description = """
 Slipcase Viewer opens Slipcase containers and OpenDocument files on Android, and shows the document together with what it says about itself.
 
-A text document (.odt) from LibreOffice, Collabora or Google Docs reads as a reading view with its headings, lists, tables, pictures, footnotes and links. A spreadsheet (.ods) shows its sheets, frozen rows and columns, formatting and merged cells, with numbers formatted as they were saved.
+A text document (.odt) from LibreOffice, Collabora or Google Docs reads as a reading view with its headings, lists, tables, pictures, footnotes and links. A spreadsheet (.ods) shows its sheets, frozen rows and columns, formatting and merged cells, with numbers formatted as they were saved. A presentation (.odp) shows one slide at a time, scaled to the screen, with its speaker notes.
 
 A Slipcase container is one file that carries a document together with its metadata, the flyleaf. The viewer checks the container and shows the flyleaf as a tree or as its source, beside the document inside. What it cannot show yet, such as a PDF, it hands to another app with Open in….
 
@@ -32,11 +32,11 @@ Free, open source, in English and German.
 
 [locales."de-DE"]
 title = "Slipcase Viewer"
-short-description = "Öffnen Sie .odt-, .ods- und .slpc-Dateien und sehen Sie ihre Metadaten."
+short-description = "Öffnen Sie .odt-, .ods-, .odp- und .slpc-Dateien und sehen Sie ihre Metadaten."
 description = """
 Slipcase Viewer zeigt Slipcase-Container und OpenDocument-Dateien auf Android: das Dokument selbst und das, was es über sich sagt.
 
-Ein Textdokument (.odt) aus LibreOffice, Collabora oder Google Docs lesen Sie als Leseansicht mit Überschriften, Listen, Tabellen, Bildern, Fußnoten und Links. Eine Tabelle (.ods) erscheint mit ihren Blättern, fixierten Zeilen und Spalten, Formaten und verbundenen Zellen, die Zahlen so formatiert, wie sie gespeichert wurden.
+Ein Textdokument (.odt) aus LibreOffice, Collabora oder Google Docs lesen Sie als Leseansicht mit Überschriften, Listen, Tabellen, Bildern, Fußnoten und Links. Eine Tabelle (.ods) erscheint mit ihren Blättern, fixierten Zeilen und Spalten, Formaten und verbundenen Zellen, die Zahlen so formatiert, wie sie gespeichert wurden. Eine Präsentation (.odp) zeigt eine Folie nach der anderen, auf den Bildschirm skaliert, mit ihren Notizen.
 
 Ein Slipcase-Container ist eine Datei, die ein Dokument zusammen mit seinen Metadaten trägt, dem Flyleaf. Der Viewer prüft den Container, zeigt das Flyleaf als Baum oder als Quelltext und das Dokument darin. Was er noch nicht selbst anzeigt, etwa ein PDF, übergibt er mit „Öffnen in …“ an eine andere App.
 

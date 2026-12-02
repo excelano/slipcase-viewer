@@ -1,7 +1,7 @@
 # Slipcase Viewer
 
 A read-only viewer for [Slipcase](https://slipcaseformat.org) containers and OpenDocument files,
-for the person who receives a `.slpc`, `.odt` or `.ods` file on a phone and has nothing else to open
+for the person who receives a `.slpc`, `.odt`, `.ods` or `.odp` file on a phone and has nothing else to open
 it with. It shows the document and the metadata that travels with it, a container's flyleaf or an
 OpenDocument file's `meta.xml`, and changes nothing.
 

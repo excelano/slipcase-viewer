@@ -8,9 +8,9 @@
 # German terms are the app's own, from app/lib/l10n/app_de.arb.
 
 apple-review-notes = """
-Slipcase Viewer is a read-only viewer for Slipcase containers (.slpc) and OpenDocument files (.odt text documents and .ods spreadsheets). It has no account, no sign-in and no network access.
+Slipcase Viewer is a read-only viewer for Slipcase containers (.slpc) and OpenDocument files (.odt text documents, .ods spreadsheets and .odp presentations). It has no account, no sign-in and no network access.
 
-The app registers as a viewer for those file types, so a file opens in it from Files, Mail or the share sheet. Its start screen also has a Choose a file button. Any .odt or .ods file saved from LibreOffice, Collabora or Google Docs works. A sample container is at https://excelano.com/slipcase/quarterly-report.pdf.slpc: the viewer checks it, shows its flyleaf (the metadata the container carries) and offers Open in… to hand the PDF inside to another app.
+The app registers as a viewer for those file types, so a file opens in it from Files, Mail or the share sheet. Its start screen also has a Choose a file button. Any .odt, .ods or .odp file saved from LibreOffice, Collabora or Google Docs works. A sample container is at https://excelano.com/slipcase/quarterly-report.pdf.slpc: the viewer checks it, shows its flyleaf (the metadata the container carries) and offers Open in… to hand the PDF inside to another app.
 
 The info button at the top right shows the document's metadata: a container's flyleaf, or an OpenDocument file's title, author, dates and statistics. Nothing is ever written back to the file.
 """
@@ -22,7 +22,7 @@ support = "https://excelano.com/support/?app=Slipcase%20Viewer&channel=App%20Sto
 description = """
 Slipcase Viewer zeigt Slipcase-Container und OpenDocument-Dateien auf dem iPhone und dem iPad: das Dokument selbst und das, was es über sich sagt.
 
-Ein Textdokument (.odt) aus LibreOffice, Collabora oder Google Docs lesen Sie als Leseansicht mit Überschriften, Listen, Tabellen, Bildern, Fußnoten und Links. Eine Tabelle (.ods) erscheint mit ihren Blättern, fixierten Zeilen und Spalten, Formaten und verbundenen Zellen, die Zahlen so formatiert, wie sie gespeichert wurden.
+Ein Textdokument (.odt) aus LibreOffice, Collabora oder Google Docs lesen Sie als Leseansicht mit Überschriften, Listen, Tabellen, Bildern, Fußnoten und Links. Eine Tabelle (.ods) erscheint mit ihren Blättern, fixierten Zeilen und Spalten, Formaten und verbundenen Zellen, die Zahlen so formatiert, wie sie gespeichert wurden. Eine Präsentation (.odp) zeigt eine Folie nach der anderen, auf den Bildschirm skaliert, mit ihren Notizen.
 
 Ein Slipcase-Container ist eine Datei, die ein Dokument zusammen mit seinen Metadaten trägt, dem Flyleaf. Der Viewer prüft den Container, zeigt das Flyleaf als Baum oder als Quelltext und das Dokument darin. Was er noch nicht selbst anzeigt, etwa ein PDF, übergibt er mit „Öffnen in …“ an eine andere App.
 
@@ -38,8 +38,8 @@ Kostenlos, quelloffen, auf Deutsch und Englisch.
 [locales."de-de".apple]
 name = "Slipcase Viewer"
 subtitle = "Slipcase und OpenDocument"
-promotional-text = "Öffnen Sie .odt-, .ods- und .slpc-Dateien auf dem iPhone und dem iPad und sehen Sie das Dokument zusammen mit seinen Metadaten."
-keywords = "odt,ods,opendocument,libreoffice,slpc,metadaten,textdokument,tabelle,betrachter,openoffice"
+promotional-text = "Öffnen Sie .odt-, .ods-, .odp- und .slpc-Dateien auf dem iPhone und dem iPad und sehen Sie das Dokument zusammen mit seinen Metadaten."
+keywords = "odt,ods,odp,opendocument,libreoffice,slpc,metadaten,textdokument,tabelle,präsentation,betrachter"
 
 [locales."en-us"]
 website = "https://excelano.com/slipcase-viewer/"
@@ -48,7 +48,7 @@ support = "https://excelano.com/support/?app=Slipcase%20Viewer&channel=App%20Sto
 description = """
 Slipcase Viewer opens Slipcase containers and OpenDocument files on iPhone and iPad, and shows the document together with what it says about itself.
 
-A text document (.odt) from LibreOffice, Collabora or Google Docs reads as a reading view with its headings, lists, tables, pictures, footnotes and links. A spreadsheet (.ods) shows its sheets, frozen rows and columns, formatting and merged cells, with numbers formatted as they were saved.
+A text document (.odt) from LibreOffice, Collabora or Google Docs reads as a reading view with its headings, lists, tables, pictures, footnotes and links. A spreadsheet (.ods) shows its sheets, frozen rows and columns, formatting and merged cells, with numbers formatted as they were saved. A presentation (.odp) shows one slide at a time, scaled to the screen, with its speaker notes.
 
 A Slipcase container is one file that carries a document together with its metadata, the flyleaf. The viewer checks the container and shows the flyleaf as a tree or as its source, beside the document inside. What it cannot show yet, such as a PDF, it hands to another app with Open in….
 
@@ -64,5 +64,5 @@ Free, open source, in English and German.
 [locales."en-us".apple]
 name = "Slipcase Viewer"
 subtitle = "Slipcase & OpenDocument files"
-promotional-text = "Open .odt, .ods and .slpc files on iPhone and iPad, and see the document together with its metadata."
-keywords = "odt,ods,opendocument,libreoffice,slpc,metadata,document,spreadsheet,viewer,openoffice,writer,calc"
+promotional-text = "Open .odt, .ods, .odp and .slpc files on iPhone and iPad, and see the document together with its metadata."
+keywords = "odt,ods,odp,opendocument,libreoffice,slpc,metadata,spreadsheet,presentation,viewer,openoffice"
