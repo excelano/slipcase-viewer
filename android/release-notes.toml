@@ -1,0 +1,15 @@
+# What this release tells Google Play it changed. The version is checked
+# against the release being shipped, so notes left from last time stop the
+# release rather than reaching the listing. Limit: 500 characters.
+
+version = "0.1.0"
+
+[locales."en-US"]
+whats-new = """
+The first version: open Slipcase containers, OpenDocument text documents and spreadsheets, and read them together with their metadata.
+"""
+
+[locales."de-DE"]
+whats-new = """
+Die erste Version: Slipcase-Container, OpenDocument-Textdokumente und -Tabellen öffnen und zusammen mit ihren Metadaten lesen.
+"""
