@@ -25,15 +25,6 @@ const _highlights = {
   'darkGray': 0x808080, 'lightGray': 0xC0C0C0,
 };
 
-const _symbols = {
-  0xB7: '•', 0xA7: '▪', 0x6E: '■', 0x71: '❑', 0x75: '◆', 0x76: '❖', 0xD8: '➢', 0xFC: '✓',
-  0xA8: '◦', 0x6F: '○', 0x9F: '•', 0xE0: '→', 0xE8: '➔', 0x3E: '›',
-};
-
-String symbol(String text) => String.fromCharCodes([
-  for (final c in text.runes) c >= 0xF000 && c <= 0xF0FF ? (_symbols[c - 0xF000] ?? '•').runes.first : c,
-]);
-
 double twips(String? value) {
   if (value == null) return 0;
   final n = double.tryParse(value);

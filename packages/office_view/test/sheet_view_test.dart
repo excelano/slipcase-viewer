@@ -3,8 +3,8 @@
 
 import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:office_view/office_view.dart';
 
@@ -49,7 +49,15 @@ void main() {
     }
 
     final bare = await titleWidth(Directionality(textDirection: TextDirection.ltr, child: SheetView(sheet: sheet)));
-    final themed = await titleWidth(MaterialApp(home: Scaffold(body: SheetView(sheet: sheet))));
+    final themed = await titleWidth(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: DefaultTextStyle(
+          style: const TextStyle(letterSpacing: 0.25, height: 1.43),
+          child: SheetView(sheet: sheet),
+        ),
+      ),
+    );
     expect(themed, bare);
   });
 }

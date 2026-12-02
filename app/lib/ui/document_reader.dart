@@ -32,7 +32,7 @@ class DocumentReader extends StatefulWidget {
       _read = switch (package.kind) {
         OoxmlKind.document => () => Isolate.run(package.readText),
         OoxmlKind.workbook => () => Isolate.run(package.readSheets),
-        _ => null,
+        OoxmlKind.presentation => () => Isolate.run(package.readSlides),
       };
 
   final String name;

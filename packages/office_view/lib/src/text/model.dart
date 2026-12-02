@@ -192,9 +192,10 @@ final class TableBlock extends Block {
 }
 
 class TableRowData {
-  const TableRowData(this.cells);
+  const TableRowData(this.cells, {this.height = 0});
 
   final List<TableCellData> cells;
+  final double height;
 }
 
 class TableCellData {

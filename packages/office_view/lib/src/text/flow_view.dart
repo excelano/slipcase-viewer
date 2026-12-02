@@ -458,8 +458,11 @@ class _TableView extends StatelessWidget {
         ),
       );
     }
-    return IntrinsicHeight(
-      child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: cells),
+    return ConstrainedBox(
+      constraints: BoxConstraints(minHeight: row.height),
+      child: IntrinsicHeight(
+        child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: cells),
+      ),
     );
   }
 }

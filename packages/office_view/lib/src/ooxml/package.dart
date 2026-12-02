@@ -8,9 +8,11 @@ import 'package:xml/xml.dart';
 
 import '../grid/model.dart';
 import '../package.dart';
+import '../slides/model.dart';
 import '../text/model.dart';
 import '../zip.dart';
 import 'docx.dart';
+import 'pptx.dart';
 import 'xlsx.dart';
 
 enum OoxmlKind { document, workbook, presentation }
@@ -165,6 +167,11 @@ class OoxmlPackage {
   Workbook readSheets() {
     if (kind != OoxmlKind.workbook) throw StateError('not an Excel workbook');
     return XlsxReader(this).read();
+  }
+
+  Deck readSlides() {
+    if (kind != OoxmlKind.presentation) throw StateError('not a PowerPoint presentation');
+    return PptxReader(this).read();
   }
 }
 
