@@ -10,7 +10,7 @@
 apple-review-notes = """
 Slipcase Viewer is a read-only viewer for Slipcase containers (.slpc) and OpenDocument files (.odt text documents, .ods spreadsheets and .odp presentations). It has no account, no sign-in and no network access.
 
-The app registers as a viewer for those file types, so a file opens in it from Files, Mail or the share sheet. Its start screen also has a Choose a file button. Any .odt, .ods or .odp file saved from LibreOffice, Collabora or Google Docs works. A sample container is at https://excelano.com/slipcase/quarterly-report.pdf.slpc: the viewer checks it, shows its flyleaf (the metadata the container carries) and offers Open in… to hand the PDF inside to another app.
+The app registers as a viewer for those file types, so a file opens in it from Files, Mail or the share sheet. Its start screen also has a Choose a file button. Any .odt, .ods or .odp file saved from LibreOffice, Collabora or Google Docs works. A sample container is at https://excelano.com/slipcase/quarterly-report.pdf.slpc: the viewer checks it, shows the PDF inside, and the info button shows its flyleaf (the metadata the container carries). Open in… hands the PDF to another app.
 
 The info button at the top right shows the document's metadata: a container's flyleaf, or an OpenDocument file's title, author, dates and statistics. Nothing is ever written back to the file.
 """
@@ -24,7 +24,7 @@ Slipcase Viewer zeigt Slipcase-Container und OpenDocument-Dateien auf dem iPhone
 
 Ein Textdokument (.odt) aus LibreOffice, Collabora oder Google Docs lesen Sie als Leseansicht mit Überschriften, Listen, Tabellen, Bildern, Fußnoten und Links. Eine Tabelle (.ods) erscheint mit ihren Blättern, fixierten Zeilen und Spalten, Formaten und verbundenen Zellen, die Zahlen so formatiert, wie sie gespeichert wurden. Eine Präsentation (.odp) zeigt eine Folie nach der anderen, auf den Bildschirm skaliert, mit ihren Notizen.
 
-Ein Slipcase-Container ist eine Datei, die ein Dokument zusammen mit seinen Metadaten trägt, dem Flyleaf. Der Viewer prüft den Container, zeigt das Flyleaf als Baum oder als Quelltext und das Dokument darin. Was er noch nicht selbst anzeigt, etwa ein PDF, übergibt er mit „Öffnen in …“ an eine andere App.
+Ein Slipcase-Container ist eine Datei, die ein Dokument zusammen mit seinen Metadaten trägt, dem Flyleaf. Der Viewer prüft den Container, zeigt das Flyleaf als Baum oder als Quelltext und das Dokument darin: eine OpenDocument-, PDF-, Word-, Excel- oder PowerPoint-Datei, ein Bild, Audio oder Video, Text oder CSV. Alles andere übergibt er mit „Öffnen in …“ an eine andere App.
 
 Zu einer OpenDocument-Datei zeigt er Titel, Autor, Daten, Statistik und benutzerdefinierte Eigenschaften aus ihren Metadaten.
 
@@ -50,7 +50,7 @@ Slipcase Viewer opens Slipcase containers and OpenDocument files on iPhone and i
 
 A text document (.odt) from LibreOffice, Collabora or Google Docs reads as a reading view with its headings, lists, tables, pictures, footnotes and links. A spreadsheet (.ods) shows its sheets, frozen rows and columns, formatting and merged cells, with numbers formatted as they were saved. A presentation (.odp) shows one slide at a time, scaled to the screen, with its speaker notes.
 
-A Slipcase container is one file that carries a document together with its metadata, the flyleaf. The viewer checks the container and shows the flyleaf as a tree or as its source, beside the document inside. What it cannot show yet, such as a PDF, it hands to another app with Open in….
+A Slipcase container is one file that carries a document together with its metadata, the flyleaf. The viewer checks the container and shows the flyleaf as a tree or as its source, beside the document inside: an OpenDocument, PDF, Word, Excel or PowerPoint file, a picture, audio or video, text or CSV. Anything else it hands to another app with Open in….
 
 For an OpenDocument file it shows the title, author, dates, statistics and custom properties from the file's metadata.
 

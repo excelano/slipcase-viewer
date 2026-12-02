@@ -11,8 +11,8 @@ of the format.
 
 ## Layout
 
-`app/` is the Flutter app. `packages/office_view` parses and lays out OpenDocument documents for
-the reading view.
+`app/` is the Flutter app. `packages/office_view` parses and lays out OpenDocument documents, and
+CSV, for the reading view.
 
 ## Build
 
