@@ -52,6 +52,7 @@ class _ViewerAppState extends State<ViewerApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       navigatorKey: navigatorKey,
+      debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       theme: _theme(Brightness.light),
       darkTheme: _theme(Brightness.dark),

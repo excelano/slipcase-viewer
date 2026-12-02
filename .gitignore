@@ -3,3 +3,4 @@ slipcase-viewer-SPEC.md
 /dist/
 /ship.toml
 build/
+/target/
