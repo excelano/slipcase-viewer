@@ -2,14 +2,14 @@
 # language. The version must match the release being shipped, or
 # ship-appstore stops.
 
-version = "0.1.0"
+version = "0.1.1"
 
 [locales."de-de"]
 whats-new = """
-Die erste Version: Slipcase-Container, OpenDocument-Textdokumente und -Tabellen öffnen und zusammen mit ihren Metadaten lesen.
+Slipcase Viewer erscheint jetzt in der Dateien-App unter „Öffnen mit“ und öffnet ein Dokument dort, wo es liegt.
 """
 
 [locales."en-us"]
 whats-new = """
-The first version: open Slipcase containers, OpenDocument text documents and spreadsheets, and read them together with their metadata.
+Slipcase Viewer now appears under Open With in the Files app, and opens a document from Files where it lies.
 """

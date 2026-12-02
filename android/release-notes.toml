@@ -2,14 +2,14 @@
 # against the release being shipped, so notes left from last time stop the
 # release rather than reaching the listing. Limit: 500 characters.
 
-version = "0.1.0"
+version = "0.1.1"
 
 [locales."en-US"]
 whats-new = """
-The first version: open Slipcase containers, OpenDocument text documents and spreadsheets, and read them together with their metadata.
+Maintenance release, with no visible changes on Android.
 """
 
 [locales."de-DE"]
 whats-new = """
-Die erste Version: Slipcase-Container, OpenDocument-Textdokumente und -Tabellen öffnen und zusammen mit ihren Metadaten lesen.
+Wartungsversion ohne sichtbare Änderungen unter Android.
 """
