@@ -2,14 +2,14 @@
 # against the release being shipped, so notes left from last time stop the
 # release rather than reaching the listing. Limit: 500 characters.
 
-version = "0.2.0"
+version = "0.2.1"
 
 [locales."en-US"]
 whats-new = """
-Slipcase Viewer now opens OpenDocument presentations (.odp), one slide at a time with their speaker notes. Inside a container it shows the document whatever it is: a PDF, Word, Excel or PowerPoint file, a picture, audio or video, text or CSV. A spreadsheet title that runs past a frozen column now shows in full.
+Slipcase Viewer now opens OpenDocument presentations (.odp), one slide at a time with their speaker notes. Inside a container it shows the document whatever it is: a PDF, Word, Excel or PowerPoint file, a picture, audio or video, text or CSV. A spreadsheet title that runs past a frozen column now shows in full. Text documents no longer show faint gray lines between paragraphs on a tablet or computer screen.
 """
 
 [locales."de-DE"]
 whats-new = """
-Slipcase Viewer öffnet jetzt OpenDocument-Präsentationen (.odp), eine Folie nach der anderen mit ihren Notizen. In einem Container zeigt er das Dokument, was immer es ist: eine PDF-, Word-, Excel- oder PowerPoint-Datei, ein Bild, Audio oder Video, Text oder CSV. Ein Tabellentitel, der über eine fixierte Spalte hinausreicht, erscheint jetzt vollständig.
+Slipcase Viewer öffnet jetzt OpenDocument-Präsentationen (.odp), eine Folie nach der anderen mit ihren Notizen. In einem Container zeigt er das Dokument, was immer es ist: eine PDF-, Word-, Excel- oder PowerPoint-Datei, ein Bild, Audio oder Video, Text oder CSV. Ein Tabellentitel, der über eine fixierte Spalte hinausreicht, erscheint jetzt vollständig. Textdokumente zeigen auf Tablet- und Computerbildschirmen keine feinen grauen Linien mehr zwischen den Absätzen.
 """
