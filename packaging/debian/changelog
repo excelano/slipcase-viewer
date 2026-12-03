@@ -1,3 +1,21 @@
+slipcase-viewer (0.2.0) unstable; urgency=medium
+
+  * Close the viewer when the screenshot set is done
+  * Add the Microsoft Store screenshot recipe for both listing languages
+  * Draw text that runs on past the freeze line up to the line, with no gap
+  * Let text in a frozen column run on past the freeze line, as LibreOffice draws it
+  * Take the language from POTEXT_LANG ahead of the platform's
+  * Give the Windows package its Store identity and the Microsoft Store listing copy
+  * Package the Windows build as an MSIX offered under Open With for containers and OpenDocument files
+  * Package the Linux build for Debian, offered under Open With for containers and OpenDocument files
+  * Show PowerPoint presentations inside containers on Android
+  * Show Excel workbooks inside containers on Android
+  * Show Word documents inside containers on Android
+  * Show PDFs, pictures, audio, video, text and CSV inside containers, and Office files on iOS
+  * Open OpenDocument presentations, one slide at a time with their speaker notes
+
+ -- David M. Anderson <david.anderson@excelano.com>  Wed, 02 Dec 2026 18:53:58 -0600
+
 slipcase-viewer (0.1.1) unstable; urgency=medium
 
   * Initial Debian package
