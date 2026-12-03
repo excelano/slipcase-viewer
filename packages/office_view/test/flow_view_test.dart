@@ -2,8 +2,10 @@
 // Built with AI assistance (Claude, Anthropic)
 
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:flutter/gestures.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:office_view/office_view.dart';
@@ -32,6 +34,46 @@ void main() {
         }
         expect(tester.takeException(), isNull, reason: name);
       }
+    });
+  }
+
+  for (final ratio in [1.0, 2.0]) {
+    testWidgets('the page is one unbroken sheet at device pixel ratio $ratio', (tester) async {
+      tester.view.physicalSize = Size(1100 * ratio, 800 * ratio);
+      tester.view.devicePixelRatio = ratio;
+      addTearDown(tester.view.reset);
+      final document = FlowDocument([
+        for (var i = 0; i < 40; i++)
+          ParagraphBlock(
+            [TextRun('Entry $i', const TextFormat())],
+            ParagraphFormat(marginBottom: 0.37 * (i % 3)),
+            const TextFormat(size: 11.3),
+          ),
+      ]);
+      final boundary = GlobalKey();
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: RepaintBoundary(
+            key: boundary,
+            child: FlowView(document: document, backdrop: const Color(0xFF202020)),
+          ),
+        ),
+      );
+      final paper = tester.getTopLeft(find.byType(RichText).first).dx - 56;
+      final seams = await tester.runAsync(() async {
+        final render = boundary.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+        final image = await render.toImage(pixelRatio: ratio);
+        final pixels = (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
+        final x = ((paper + 20) * ratio).round();
+        final rows = <int>[];
+        for (var y = (40 * ratio).round(); y < image.height - 40 * ratio; y++) {
+          final red = pixels.getUint8((y * image.width + x) * 4);
+          if (red != 0xFF) rows.add(y);
+        }
+        return rows;
+      });
+      expect(seams, isEmpty);
     });
   }
 

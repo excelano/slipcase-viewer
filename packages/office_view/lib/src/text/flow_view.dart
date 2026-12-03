@@ -60,26 +60,27 @@ class FlowView extends StatelessWidget {
             for (final note in document.notes) () => page.note(note, document.base),
           ],
         ];
+        final side = (constraints.maxWidth - width) / 2 - margin;
         return ColoredBox(
           color: wide ? backdrop : _paper,
           child: DefaultTextStyle(
             style: page.textStyle(document.base),
-            child: ListView.builder(
-              padding: padding.add(EdgeInsets.symmetric(vertical: wide ? 24 : 0)),
-              itemCount: items.length,
-              itemBuilder: (context, i) => Center(
-                child: Container(
-                  width: width + 2 * margin,
-                  color: _paper,
-                  padding: EdgeInsets.fromLTRB(
-                    margin,
-                    i == 0 ? margin : 0,
-                    margin,
-                    i == items.length - 1 ? margin : 0,
+            child: CustomScrollView(
+              slivers: [
+                SliverPadding(
+                  padding: padding.add(EdgeInsets.symmetric(horizontal: side, vertical: wide ? 24 : 0)),
+                  sliver: DecoratedSliver(
+                    decoration: const BoxDecoration(color: _paper),
+                    sliver: SliverPadding(
+                      padding: EdgeInsets.all(margin),
+                      sliver: SliverList.builder(
+                        itemCount: items.length,
+                        itemBuilder: (context, i) => items[i](),
+                      ),
+                    ),
                   ),
-                  child: items[i](),
                 ),
-              ),
+              ],
             ),
           ),
         );
