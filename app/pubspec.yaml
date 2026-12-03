@@ -1,7 +1,7 @@
 name: slipcase_viewer
 description: A read-only viewer for Slipcase containers and OpenDocument files.
 publish_to: 'none'
-version: 0.1.1+2
+version: 0.2.0+3
 environment:
   sdk: ^3.14.0
 resolution: workspace
