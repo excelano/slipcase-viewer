@@ -13,6 +13,10 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   const hold = Duration(seconds: 4);
   const samples = String.fromEnvironment('SAMPLES');
+  const german = String.fromEnvironment('SHOTS_LANG') == 'de';
+  const text = german ? 'hafen-gutachten.odt' : 'harbour-survey.odt';
+  const sheet = german ? 'messwerte.ods' : 'readings.ods';
+  const container = german ? 'hafen-gutachten.slpc' : 'harbour-survey.slpc';
 
   testWidgets('App Store screens', (tester) async {
     expect(samples, isNotEmpty, reason: 'shots.sh passes --dart-define=SAMPLES');
@@ -49,14 +53,14 @@ void main() {
       await Future<void>.delayed(hold);
     }
 
-    await open('harbour-survey.odt');
+    await open(text);
     await shoot('1-text');
 
-    await open('readings.ods');
+    await open(sheet);
     if (wide) await tap(find.byTooltip(l.hideMetadata));
     await shoot('2-sheet');
 
-    await open('harbour-survey.slpc');
+    await open(container);
     if (!wide) await tap(find.byTooltip(l.showMetadata));
     await shoot('3-flyleaf');
 

@@ -8,6 +8,13 @@ package=com.excelano.slipcase.viewer
 
 : "${ADB:?shots.sh: ADB is not set; shots-play sets it}"
 : "${SHOTS_OUT:?shots.sh: SHOTS_OUT is not set; shots-play sets it}"
+: "${SHOTS_LANG:?shots.sh: SHOTS_LANG is not set; shots-play sets it}"
+
+case "$SHOTS_LANG" in
+    en*) text=harbour-survey.odt sheet=readings.ods container=harbour-survey.slpc ;;
+    de*) text=hafen-gutachten.odt sheet=messwerte.ods container=hafen-gutachten.slpc ;;
+    *) echo "shots.sh: no sample documents in $SHOTS_LANG" >&2; exit 1 ;;
+esac
 
 samples=$(CDPATH= cd -- "$(dirname -- "$0")/../app/integration_test/samples" && pwd)
 folder=/sdcard/Download/slipcase-viewer-shots
@@ -41,19 +48,19 @@ source_y=1575
 
 adb shell rm -rf "$folder"
 adb shell mkdir -p "$folder"
-for f in harbour-survey.odt readings.ods harbour-survey.slpc; do
+for f in "$text" "$sheet" "$container"; do
     adb push "$samples/$f" "$folder/$f" >/dev/null
 done
 adb shell content call --method scan_volume --uri content://media --arg external_primary >/dev/null
 sleep 3
 
-open harbour-survey.odt application/vnd.oasis.opendocument.text
+open "$text" application/vnd.oasis.opendocument.text
 shoot 1-text 7
 
-open readings.ods application/vnd.oasis.opendocument.spreadsheet
+open "$sheet" application/vnd.oasis.opendocument.spreadsheet
 shoot 2-sheet 7
 
-open harbour-survey.slpc application/vnd.excelano.slipcase+zip
+open "$container" application/vnd.excelano.slipcase+zip
 sleep 7
 tap "$info_x" "$info_y"
 shoot 3-flyleaf 3

@@ -46,7 +46,7 @@ defaults write -g AppleLanguages -array "$language"
 defaults write -g AppleLocale "$locale"
 xcrun simctl ui "$device" appearance light
 
-flutter test integration_test/app_store_shots_test.dart -d "$device" --dart-define=SAMPLES="$samples" 2>&1 |
+flutter test integration_test/app_store_shots_test.dart -d "$device" --dart-define=SAMPLES="$samples" --dart-define=SHOTS_LANG="$language" 2>&1 |
     while IFS= read -r line; do
         case "$line" in
             *"SHOT "*)

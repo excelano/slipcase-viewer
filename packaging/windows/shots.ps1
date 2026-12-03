@@ -10,7 +10,7 @@
 #     powershell -ExecutionPolicy Bypass -File packaging\windows\shots.ps1 -Lang de
 #
 # The documents are the ones the phone sets photograph, from
-# app\integration_test\samples. The coordinates are measured from the frame's
+# app\integration_test\samples, in the language of the set. The coordinates are measured from the frame's
 # top-left corner at the size declared here, off a reference frame of each
 # language. Retake the reference when the window changes:
 #
@@ -47,15 +47,21 @@ $SOURCE = '1256,157'           # the Source segment of the flyleaf panel
 
 function Open([string] $name) { @('exe', $EXE, (Join-Path $SAMPLES $name)) }
 
+$TEXT, $SHEET, $CONTAINER = if ($Lang -eq 'de') {
+    'hafen-gutachten.odt', 'messwerte.ods', 'hafen-gutachten.slpc'
+} else {
+    'harbour-survey.odt', 'readings.ods', 'harbour-survey.slpc'
+}
+
 function Get-Shots {
-    Shot '01-text' @() -Launch (Open 'harbour-survey.odt')
-    Shot '02-sheet' @("click $HIDE_METADATA") -Launch (Open 'readings.ods')
-    Shot '03-flyleaf' @() -Launch (Open 'harbour-survey.slpc')
-    Shot '04-source' @("click $SOURCE") -Launch (Open 'harbour-survey.slpc')
+    Shot '01-text' @() -Launch (Open $TEXT)
+    Shot '02-sheet' @("click $HIDE_METADATA") -Launch (Open $SHEET)
+    Shot '03-flyleaf' @() -Launch (Open $CONTAINER)
+    Shot '04-source' @("click $SOURCE") -Launch (Open $CONTAINER)
 }
 
 try {
-    Take-Shots -Launch (Open 'harbour-survey.slpc') -Process $PROCESS `
+    Take-Shots -Launch (Open $CONTAINER) -Process $PROCESS `
         -Width $WIDTH -Height $HEIGHT -OutDir $OutDir -Lang $Lang -Reference:$Reference
 } finally {
     Get-Process $PROCESS -ErrorAction SilentlyContinue | Stop-Process -Force
