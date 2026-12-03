@@ -2,14 +2,14 @@
 # against the release being shipped, so notes left from last time stop the
 # release rather than reaching the listing. Limit: 500 characters.
 
-version = "0.1.1"
+version = "0.2.0"
 
 [locales."en-US"]
 whats-new = """
-The first version: open Slipcase containers, OpenDocument text documents and spreadsheets, and read them together with their metadata.
+Slipcase Viewer now opens OpenDocument presentations (.odp), one slide at a time with their speaker notes. Inside a container it shows the document whatever it is: a PDF, Word, Excel or PowerPoint file, a picture, audio or video, text or CSV. A spreadsheet title that runs past a frozen column now shows in full.
 """
 
 [locales."de-DE"]
 whats-new = """
-Die erste Version: Slipcase-Container, OpenDocument-Textdokumente und -Tabellen öffnen und zusammen mit ihren Metadaten lesen.
+Slipcase Viewer öffnet jetzt OpenDocument-Präsentationen (.odp), eine Folie nach der anderen mit ihren Notizen. In einem Container zeigt er das Dokument, was immer es ist: eine PDF-, Word-, Excel- oder PowerPoint-Datei, ein Bild, Audio oder Video, Text oder CSV. Ein Tabellentitel, der über eine fixierte Spalte hinausreicht, erscheint jetzt vollständig.
 """

@@ -2,14 +2,14 @@
 # language. The version must match the release being shipped, or
 # ship-appstore stops.
 
-version = "0.1.1"
+version = "0.2.0"
 
 [locales."de-de"]
 whats-new = """
-Slipcase Viewer erscheint jetzt in der Dateien-App unter „Öffnen mit“ und öffnet ein Dokument dort, wo es liegt.
+Slipcase Viewer öffnet jetzt OpenDocument-Präsentationen (.odp), eine Folie nach der anderen mit ihren Notizen. In einem Container zeigt er das Dokument, was immer es ist: eine PDF-, Word-, Excel- oder PowerPoint-Datei, ein Bild, Audio oder Video, Text oder CSV. Ein Tabellentitel, der über eine fixierte Spalte hinausreicht, erscheint jetzt vollständig.
 """
 
 [locales."en-us"]
 whats-new = """
-Slipcase Viewer now appears under Open With in the Files app, and opens a document from Files where it lies.
+Slipcase Viewer now opens OpenDocument presentations (.odp), one slide at a time with their speaker notes. Inside a container it shows the document whatever it is: a PDF, Word, Excel or PowerPoint file, a picture, audio or video, text or CSV. A spreadsheet title that runs past a frozen column now shows in full.
 """
