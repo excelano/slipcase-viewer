@@ -50,7 +50,7 @@ Kostenlos, quelloffen, auf Deutsch und Englisch.
 name = "Slipcase Viewer"
 subtitle = "Slipcase und OpenDocument"
 promotional-text = "Öffnen Sie .odt-, .ods-, .odp- und .slpc-Dateien auf dem iPhone und dem iPad und sehen Sie das Dokument zusammen mit seinen Metadaten."
-keywords = "odt,ods,odp,opendocument,libreoffice,slpc,metadaten,textdokument,tabelle,präsentation,betrachter"
+keywords = "odt,ods,odp,opendocument,slpc,metadaten,textdokument,tabelle,präsentation,betrachter"
 
 [locales."de-de".microsoft]
 name = "Slipcase Viewer"
@@ -122,7 +122,7 @@ Free, open source, in English and German.
 name = "Slipcase Viewer"
 subtitle = "Slipcase & OpenDocument files"
 promotional-text = "Open .odt, .ods, .odp and .slpc files on iPhone and iPad, and see the document together with its metadata."
-keywords = "odt,ods,odp,opendocument,libreoffice,slpc,metadata,spreadsheet,presentation,viewer,openoffice"
+keywords = "odt,ods,odp,opendocument,slpc,metadata,spreadsheet,presentation,viewer"
 
 [locales."en-us".microsoft]
 name = "Slipcase Viewer"
