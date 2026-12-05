@@ -6,10 +6,10 @@ version = "0.2.2"
 
 [locales."de-de"]
 whats-new = """
-Ein Slipcase-Container, den Sie in der Dateien-App antippen, öffnet sich jetzt in Slipcase Viewer, statt als ZIP-Archiv entpackt zu werden.
+Slipcase Viewer öffnet jetzt OpenDocument-Präsentationen (.odp), eine Folie nach der anderen mit ihren Notizen. In einem Container zeigt er das Dokument, was immer es ist: eine PDF-, Word-, Excel- oder PowerPoint-Datei, ein Bild, Audio oder Video, Text oder CSV. Ein Tabellentitel, der über eine fixierte Spalte hinausreicht, erscheint jetzt vollständig. Textdokumente zeigen auf Tablet- und Computerbildschirmen keine feinen grauen Linien mehr zwischen den Absätzen.
 """
 
 [locales."en-us"]
 whats-new = """
-Tapping a Slipcase container in the Files app now opens it in Slipcase Viewer instead of unpacking it like a ZIP archive.
+Slipcase Viewer now opens OpenDocument presentations (.odp), one slide at a time with their speaker notes. Inside a container it shows the document whatever it is: a PDF, Word, Excel or PowerPoint file, a picture, audio or video, text or CSV. A spreadsheet title that runs past a frozen column now shows in full. Text documents no longer show faint gray lines between paragraphs on a tablet or computer screen.
 """
