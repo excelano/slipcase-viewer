@@ -9,6 +9,11 @@ Built with Flutter for iOS and Android, with desktop builds registered as an "Op
 Containers are read with [`slpc`](https://github.com/excelano/slpc-dart), the Dart implementation
 of the format.
 
+## Install
+
+Slipcase Viewer is on the App Store for iPhone and iPad, Google Play for Android, and the Microsoft
+Store for Windows. https://excelano.com/slipcase-viewer/ is the product page and links to each.
+
 ## Layout
 
 `app/` is the Flutter app. `packages/office_view` parses and lays out OpenDocument, Word, Excel and
@@ -22,6 +27,13 @@ flutter test
 flutter run
 ```
 
-## Licence
+> [!WARNING]
+> Do NOT submit Slipcase Viewer, or a copy of it under another name, to the App Store. Apple's
+> App Review Guideline 4.3 treats copies of other apps as spam, and a 4.3
+> finding can flag the developer account that submitted it, so that every app
+> the account sends afterwards is flagged too. Build it for your own devices and keep
+> it there.
+
+## License
 
 MIT
