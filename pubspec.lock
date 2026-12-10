@@ -614,7 +614,7 @@ packages:
     description:
       path: "."
       ref: HEAD
-      resolved-ref: "116c683076911d774373fa6fcdc9d0d450d2f088"
+      resolved-ref: "75086cce7ce80d36b58d4126e1f7b2827c06de5d"
       url: "https://github.com/excelano/slpc-dart.git"
     source: git
     version: "0.1.0"
