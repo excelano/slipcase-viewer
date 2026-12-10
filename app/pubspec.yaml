@@ -20,8 +20,7 @@ dependencies:
   path_provider: ^2.1.6
   pdfrx: ^3.2.0
   share_plus: ^13.3.1
-  slpc:
-    git: https://github.com/excelano/slpc-dart.git
+  slpc: ^0.1.1
   toml: ^0.18.0
   url_launcher: ^6.3.3
   video_player: ^2.14.1

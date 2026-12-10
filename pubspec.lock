@@ -612,12 +612,11 @@ packages:
   slpc:
     dependency: transitive
     description:
-      path: "."
-      ref: HEAD
-      resolved-ref: eeb222739158cdc7a7b3280d60592f0d6e97301b
-      url: "https://github.com/excelano/slpc-dart.git"
-    source: git
-    version: "0.1.0"
+      name: slpc
+      sha256: "2415327fcf732df731db6d32b10969c9235884c1099c0df1ef0fbb5b2eb37b67"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.1"
   source_span:
     dependency: transitive
     description:
