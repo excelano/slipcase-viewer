@@ -93,6 +93,13 @@ class _DocumentPageState extends State<DocumentPage> {
               onOpenIn: (anchor) => _openIn(opened, anchor),
             ),
           ),
+          OpenedToml() => Scaffold(
+            appBar: AppBar(
+              title: Text(slpc.displayName(widget.incoming.name)),
+              actions: [_openInButton(opened)],
+            ),
+            body: MetadataPanel(content: MetadataContent.toml(opened, l10n)),
+          ),
           _ => Scaffold(
             appBar: AppBar(
               title: Text(slpc.displayName(widget.incoming.name)),

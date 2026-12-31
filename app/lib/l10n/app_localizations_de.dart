@@ -18,7 +18,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get homeBody =>
-      'Öffnen Sie eine .slpc-, .odt-, .ods- oder .odp-Datei aus Ihrer Mail- oder Dateien-App oder wählen Sie hier eine aus. Der Viewer zeigt das Dokument und seine Metadaten und verändert nichts.';
+      'Öffnen Sie eine .slpc-, .odt-, .ods-, .odp- oder .toml-Datei aus Ihrer Mail- oder Dateien-App oder wählen Sie hier eine aus. Der Viewer zeigt das Dokument und seine Metadaten und verändert nichts.';
 
   @override
   String get chooseFile => 'Datei auswählen';
@@ -50,7 +50,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get notAContainer =>
-      'Dies ist weder ein Slipcase-Container noch eine OpenDocument-Datei';
+      'Dies ist weder ein Slipcase-Container noch eine OpenDocument- oder TOML-Datei';
 
   @override
   String get inaccessible => 'Die Datei konnte nicht geöffnet werden';
@@ -88,6 +88,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get copyFlyleaf => 'Flyleaf kopieren';
+
+  @override
+  String get copySource => 'Quelltext kopieren';
+
+  @override
+  String get emptyToml => 'Diese Datei enthält keine Schlüssel.';
+
+  @override
+  String get malformedToml => 'Dies ist kein gültiges TOML';
+
+  @override
+  String get tomlSource => 'Die Datei, wie sie geschrieben ist';
 
   @override
   String get copied => 'Kopiert';

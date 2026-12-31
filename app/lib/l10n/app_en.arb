@@ -2,7 +2,7 @@
   "@@locale": "en",
   "appTitle": "Slipcase Viewer",
   "homeHeading": "Open a Slipcase container or OpenDocument file",
-  "homeBody": "Open a .slpc, .odt, .ods or .odp file from your mail or files app, or choose one here. The viewer shows the document and its metadata, and changes nothing.",
+  "homeBody": "Open a .slpc, .odt, .ods, .odp or .toml file from your mail or files app, or choose one here. The viewer shows the document and its metadata, and changes nothing.",
   "chooseFile": "Choose a file",
   "openIn": "Open in…",
   "showMetadata": "Show metadata",
@@ -18,7 +18,7 @@
     }
   },
   "contentUnavailable": "The content file can't be shown.",
-  "notAContainer": "This isn't a Slipcase container or OpenDocument file",
+  "notAContainer": "This isn't a Slipcase container, an OpenDocument file or a TOML file",
   "inaccessible": "The file couldn't be opened",
   "unreadable": "This container can't be read",
   "overLimit": "This file is too large to check safely",
@@ -31,6 +31,10 @@
   "copyValue": "Copy value",
   "copyPath": "Copy key path",
   "copyFlyleaf": "Copy flyleaf",
+  "copySource": "Copy source",
+  "emptyToml": "This file holds no keys.",
+  "malformedToml": "This isn't valid TOML",
+  "tomlSource": "The file as written",
   "copied": "Copied",
   "profileVersion": "version {version}",
   "@profileVersion": {

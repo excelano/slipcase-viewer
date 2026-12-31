@@ -1,15 +1,22 @@
 // Author: David M. Anderson
 // Built with AI assistance (Claude, Anthropic)
 
+import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:office_view/office_view.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:slpc/slpc.dart';
+import 'package:toml/toml.dart';
+
+import 'content_kind.dart';
 
 const viewerLimits = Limits(flyleafBytes: 256 * 1024, contentBytes: 1024 * 1024 * 1024);
 
 const odfFileBytes = 256 * 1024 * 1024;
+
+const tomlFileBytes = 1024 * 1024;
 
 class Incoming {
   const Incoming(this.path, this.name);
@@ -54,6 +61,20 @@ final class OpenedOdf extends Opened {
   final OdfPackage package;
 }
 
+final class OpenedToml extends Opened {
+  const OpenedToml(super.incoming, this.document, this.text);
+
+  final Map<String, dynamic> document;
+  final String text;
+}
+
+final class MalformedToml extends Opened {
+  const MalformedToml(super.incoming, this.reason, [this.text]);
+
+  final String reason;
+  final String? text;
+}
+
 final class NotSlipcase extends Opened {
   const NotSlipcase(super.incoming, this.reason, {this.flyleafText});
 
@@ -82,6 +103,15 @@ Future<Opened> open(Incoming incoming) async {
   } on FileSystemException catch (e) {
     return Inaccessible(incoming, e.message);
   }
+  if (extensionOf(incoming.name) == 'toml') {
+    try {
+      return await _readToml(incoming, file);
+    } on FileSystemException catch (e) {
+      return Inaccessible(incoming, e.message);
+    } finally {
+      await file.close();
+    }
+  }
   final OdfPackage? odf;
   try {
     odf = await _readOdf(file);
@@ -107,6 +137,27 @@ Future<Opened> open(Incoming incoming) async {
   } on UndeterminedContainer catch (e) {
     await file.close();
     return Unreadable(incoming, e.reason, overLimit: e is LimitExceeded);
+  }
+}
+
+Future<Opened> _readToml(Incoming incoming, RandomAccessFile file) async {
+  final length = await file.length();
+  if (length > tomlFileBytes) {
+    return Unreadable(incoming, 'larger than $tomlFileBytes bytes', overLimit: true);
+  }
+  final bytes = await file.read(length);
+  final String text;
+  try {
+    text = utf8.decode(bytes);
+  } on FormatException catch (e) {
+    return MalformedToml(incoming, 'not UTF-8: ${e.message}');
+  }
+  try {
+    return OpenedToml(incoming, await Isolate.run(() => TomlDocument.parse(text).toMap()), text);
+  } on TomlException catch (e) {
+    return MalformedToml(incoming, '$e', text);
+  } on FormatException catch (e) {
+    return MalformedToml(incoming, e.message, text);
   }
 }
 

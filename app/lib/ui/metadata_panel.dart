@@ -8,6 +8,7 @@ import 'package:slpc/slpc.dart' as slpc;
 
 import '../l10n/app_localizations.dart';
 import '../metadata.dart';
+import '../opening.dart';
 import 'source_view.dart';
 
 class MetadataContent {
@@ -40,6 +41,14 @@ class MetadataContent {
       members: container.otherMembers,
     );
   }
+
+  factory MetadataContent.toml(OpenedToml opened, AppLocalizations l10n) => MetadataContent(
+    header: 'TOML',
+    sections: [MetadataSection(tomlNodes(opened.document))],
+    emptyNote: l10n.emptyToml,
+    copySourceLabel: l10n.copySource,
+    source: opened.text,
+  );
 
   factory MetadataContent.odf(OdfPackage package, AppLocalizations l10n) {
     final meta = package.meta;

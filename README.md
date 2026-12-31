@@ -3,7 +3,8 @@
 A read-only viewer for [Slipcase](https://slipcaseformat.org) containers and OpenDocument files,
 for the person who receives a `.slpc`, `.odt`, `.ods` or `.odp` file on a phone and has nothing else to open
 it with. It shows the document and the metadata that travels with it, a container's flyleaf or an
-OpenDocument file's `meta.xml`, and changes nothing.
+OpenDocument file's `meta.xml`, and changes nothing. A `.toml` file on its own, such as the flyleaf
+of a container that was unpacked, opens as a tree of its keys and values or as its source.
 
 Built with Flutter for iOS and Android, with desktop builds registered as an "Open with" handler.
 Containers are read with [`slpc`](https://github.com/excelano/slpc-dart), the Dart implementation

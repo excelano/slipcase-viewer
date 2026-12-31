@@ -17,7 +17,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeBody =>
-      'Open a .slpc, .odt, .ods or .odp file from your mail or files app, or choose one here. The viewer shows the document and its metadata, and changes nothing.';
+      'Open a .slpc, .odt, .ods, .odp or .toml file from your mail or files app, or choose one here. The viewer shows the document and its metadata, and changes nothing.';
 
   @override
   String get chooseFile => 'Choose a file';
@@ -48,7 +48,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notAContainer =>
-      'This isn\'t a Slipcase container or OpenDocument file';
+      'This isn\'t a Slipcase container, an OpenDocument file or a TOML file';
 
   @override
   String get inaccessible => 'The file couldn\'t be opened';
@@ -86,6 +86,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get copyFlyleaf => 'Copy flyleaf';
+
+  @override
+  String get copySource => 'Copy source';
+
+  @override
+  String get emptyToml => 'This file holds no keys.';
+
+  @override
+  String get malformedToml => 'This isn\'t valid TOML';
+
+  @override
+  String get tomlSource => 'The file as written';
 
   @override
   String get copied => 'Copied';

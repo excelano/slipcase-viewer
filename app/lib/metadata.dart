@@ -145,6 +145,10 @@ class FlyleafOutline {
   };
 }
 
+List<MetadataNode> tomlNodes(Map<String, dynamic> document) => [
+  for (final e in document.entries) FlyleafOutline.node(e.key, quoteKey(e.key), e.value),
+];
+
 final _bareKey = RegExp(r'^[A-Za-z0-9_-]+$');
 
 String quoteKey(String key) {

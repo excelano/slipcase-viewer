@@ -69,6 +69,16 @@
             </uap2:SupportedVerbs>
           </uap3:FileTypeAssociation>
         </uap:Extension>
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap3:FileTypeAssociation Name="toml">
+            <uap:SupportedFileTypes>
+              <uap:FileType ContentType="application/toml">.toml</uap:FileType>
+            </uap:SupportedFileTypes>
+            <uap2:SupportedVerbs>
+              <uap3:Verb Id="view" Parameters="&quot;%1&quot;">View with Slipcase Viewer</uap3:Verb>
+            </uap2:SupportedVerbs>
+          </uap3:FileTypeAssociation>
+        </uap:Extension>
       </Extensions>
     </Application>
   </Applications>

@@ -33,6 +33,7 @@
                 <data android:mimeType="application/vnd.oasis.opendocument.text"/>
                 <data android:mimeType="application/vnd.oasis.opendocument.spreadsheet"/>
                 <data android:mimeType="application/vnd.oasis.opendocument.presentation"/>
+                <data android:mimeType="application/toml"/>
             </intent-filter>
         </activity>
         <provider

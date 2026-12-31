@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_de.dart';
@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -113,7 +110,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeBody.
   ///
   /// In en, this message translates to:
-  /// **'Open a .slpc, .odt, .ods or .odp file from your mail or files app, or choose one here. The viewer shows the document and its metadata, and changes nothing.'**
+  /// **'Open a .slpc, .odt, .ods, .odp or .toml file from your mail or files app, or choose one here. The viewer shows the document and its metadata, and changes nothing.'**
   String get homeBody;
 
   /// No description provided for @chooseFile.
@@ -167,7 +164,7 @@ abstract class AppLocalizations {
   /// No description provided for @notAContainer.
   ///
   /// In en, this message translates to:
-  /// **'This isn\'t a Slipcase container or OpenDocument file'**
+  /// **'This isn\'t a Slipcase container, an OpenDocument file or a TOML file'**
   String get notAContainer;
 
   /// No description provided for @inaccessible.
@@ -241,6 +238,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copy flyleaf'**
   String get copyFlyleaf;
+
+  /// No description provided for @copySource.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy source'**
+  String get copySource;
+
+  /// No description provided for @emptyToml.
+  ///
+  /// In en, this message translates to:
+  /// **'This file holds no keys.'**
+  String get emptyToml;
+
+  /// No description provided for @malformedToml.
+  ///
+  /// In en, this message translates to:
+  /// **'This isn\'t valid TOML'**
+  String get malformedToml;
+
+  /// No description provided for @tomlSource.
+  ///
+  /// In en, this message translates to:
+  /// **'The file as written'**
+  String get tomlSource;
 
   /// No description provided for @copied.
   ///

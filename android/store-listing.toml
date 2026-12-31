@@ -23,6 +23,8 @@ A Slipcase container is one file that carries a document together with its metad
 
 For an OpenDocument file it shows the title, author, dates, statistics and custom properties from the file's metadata.
 
+A TOML file (.toml), such as the flyleaf of a container that was unpacked, opens as a tree of its keys and values or as its source.
+
 READ ONLY
 
 The viewer changes nothing. It never writes back to a file, and it has no account, no server, no analytics and no network access.
@@ -41,6 +43,8 @@ Ein Textdokument (.odt) aus LibreOffice, Collabora oder Google Docs lesen Sie al
 Ein Slipcase-Container ist eine Datei, die ein Dokument zusammen mit seinen Metadaten trägt, dem Flyleaf. Der Viewer prüft den Container, zeigt das Flyleaf als Baum oder als Quelltext und das Dokument darin: eine OpenDocument-, PDF-, Word-, Excel- oder PowerPoint-Datei, ein Bild, Audio oder Video, Text oder CSV. Alles andere übergibt er mit „Öffnen in …“ an eine andere App.
 
 Zu einer OpenDocument-Datei zeigt er Titel, Autor, Daten, Statistik und benutzerdefinierte Eigenschaften aus ihren Metadaten.
+
+Eine TOML-Datei (.toml), etwa das Flyleaf eines entpackten Containers, öffnet er als Baum ihrer Schlüssel und Werte oder als Quelltext.
 
 NUR LESEN
 

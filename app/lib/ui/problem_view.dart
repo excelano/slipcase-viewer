@@ -16,8 +16,9 @@ class ProblemView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final (title, reason, flyleaf) = switch (opened) {
-      NotSlipcase(:final reason, :final flyleafText) => (l10n.notAContainer, reason, flyleafText),
+    final (title, reason, source, sourceLabel) = switch (opened) {
+      NotSlipcase(:final reason, :final flyleafText) => (l10n.notAContainer, reason, flyleafText, l10n.flyleafSource),
+      MalformedToml(:final reason, :final text) => (l10n.malformedToml, reason, text, l10n.tomlSource),
       Unreadable(:final reason, :final overLimit, :final odf) => (
         overLimit
             ? l10n.overLimit
@@ -26,9 +27,10 @@ class ProblemView extends StatelessWidget {
             : l10n.unreadable,
         reason,
         null,
+        null,
       ),
-      Inaccessible(:final reason) => (l10n.inaccessible, reason, null),
-      OpenedContainer() || OpenedOdf() => throw StateError('an opened document is not a problem'),
+      Inaccessible(:final reason) => (l10n.inaccessible, reason, null, null),
+      OpenedContainer() || OpenedOdf() || OpenedToml() => throw StateError('an opened document is not a problem'),
     };
     return ListView(
       padding: const EdgeInsets.all(24),
@@ -38,11 +40,11 @@ class ProblemView extends StatelessWidget {
         Text(title, style: theme.textTheme.titleLarge, textAlign: TextAlign.center),
         const SizedBox(height: 8),
         SelectableText(reason, textAlign: TextAlign.center),
-        if (flyleaf != null) ...[
+        if (source != null && sourceLabel != null) ...[
           const SizedBox(height: 24),
-          Text(l10n.flyleafSource, style: theme.textTheme.titleSmall),
+          Text(sourceLabel, style: theme.textTheme.titleSmall),
           const SizedBox(height: 8),
-          SourceView(text: flyleaf),
+          SourceView(text: source),
         ],
       ],
     );
