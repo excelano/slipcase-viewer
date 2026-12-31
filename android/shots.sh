@@ -41,10 +41,49 @@ open() {
         --grant-read-uri-permission -n "$package/.MainActivity" >/dev/null
 }
 
-info_x=1017
-info_y=216
-source_x=786
-source_y=1575
+text_type=application/vnd.oasis.opendocument.text
+sheet_type=application/vnd.oasis.opendocument.spreadsheet
+container_type=application/vnd.excelano.slipcase+zip
+
+phone() {
+    open "$text" "$text_type"
+    shoot 1-text 7
+
+    open "$sheet" "$sheet_type"
+    shoot 2-sheet 7
+
+    open "$container" "$container_type"
+    sleep 7
+    tap 1017 216
+    shoot 3-flyleaf 3
+
+    tap 786 1575
+    shoot 4-source 2
+}
+
+open_landscape() {
+    open "$@"
+    sleep 1
+    adb shell wm user-rotation lock 1
+}
+
+tablet() {
+    open_landscape "$container" "$container_type"
+    shoot 1-flyleaf 7
+
+    open_landscape "$sheet" "$sheet_type"
+    shoot 2-sheet 7
+
+    open_landscape "$container" "$container_type"
+    sleep 7
+    tap 2340 392
+    shoot 3-source 2
+
+    open_landscape "$text" "$text_type"
+    sleep 7
+    tap 2511 160
+    shoot 4-text 2
+}
 
 adb shell rm -rf "$folder"
 adb shell mkdir -p "$folder"
@@ -54,19 +93,11 @@ done
 adb shell content call --method scan_volume --uri content://media --arg external_primary >/dev/null
 sleep 3
 
-open "$text" application/vnd.oasis.opendocument.text
-shoot 1-text 7
-
-open "$sheet" application/vnd.oasis.opendocument.spreadsheet
-shoot 2-sheet 7
-
-open "$container" application/vnd.excelano.slipcase+zip
-sleep 7
-tap "$info_x" "$info_y"
-shoot 3-flyleaf 3
-
-tap "$source_x" "$source_y"
-shoot 4-source 2
+case "${SHOTS_DEVICE:-phone}" in
+    phone) phone ;;
+    tablet) tablet ;;
+    *) echo "shots.sh: no recipe for SHOTS_DEVICE=$SHOTS_DEVICE" >&2; exit 1 ;;
+esac
 
 adb shell am force-stop "$package"
 adb shell rm -rf "$folder"
