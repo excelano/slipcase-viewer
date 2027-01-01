@@ -668,7 +668,7 @@ class PptxReader {
   static XmlElement _solid(XmlElement colorHolder) =>
       XmlElement.tag('a:solidFill', children: [for (final c in colorHolder.childElements) c.copy()]);
 
-  static XmlElement _latin(String typeface) => XmlElement.tag('a:latin', attributes: [XmlAttribute(XmlName.qualified('typeface'), typeface)]);
+  static XmlElement _latin(String typeface) => XmlElement.tag('a:latin', attributes: [XmlAttribute(XmlName('typeface'), typeface)]);
 
   List<SubPath> _geometry(_Props props, Size size, String local) {
     final custom = props.children['custGeom'];

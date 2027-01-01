@@ -120,8 +120,8 @@ class SheetReader {
 
   static XmlDocument _headDocument(XmlStartElementEvent root, List<XmlElement> head) => XmlDocument([
     XmlElement(
-      XmlName.qualified(root.name),
-      [for (final a in root.attributes) XmlAttribute(XmlName.qualified(a.name), a.value)],
+      XmlName(root.name),
+      [for (final a in root.attributes) XmlAttribute(XmlName(a.name), a.value)],
       [for (final e in head) e.copy()],
     ),
   ]);
