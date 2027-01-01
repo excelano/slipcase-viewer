@@ -1,3 +1,12 @@
+slipcase-viewer (0.3.0) unstable; urgency=medium
+
+  * --help and --version answer on the command line
+  * A .toml file opens as a tree of its keys and values, or as its source
+  * A container with a flyleaf up to 1 MiB is judged, as Slipcase Desktop judges
+    it, rather than undetermined
+
+ -- David M. Anderson <david.anderson@excelano.com>  Fri, 01 Jan 2027 02:18:29 -0600
+
 slipcase-viewer (0.2.2) unstable; urgency=medium
 
   * Declare the Slipcase type as data, not a ZIP archive, so Files opens it instead of unpacking it
