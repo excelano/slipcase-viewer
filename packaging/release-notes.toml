@@ -2,14 +2,14 @@
 # language. The version must match the release being shipped, or
 # ship-appstore stops.
 
-version = "0.2.2"
+version = "0.3.0"
 
 [locales."de-de"]
 whats-new = """
-Slipcase Viewer öffnet jetzt OpenDocument-Präsentationen (.odp), eine Folie nach der anderen mit ihren Notizen. In einem Container zeigt er das Dokument, was immer es ist: eine PDF-, Word-, Excel- oder PowerPoint-Datei, ein Bild, Audio oder Video, Text oder CSV. Ein Tabellentitel, der über eine fixierte Spalte hinausreicht, erscheint jetzt vollständig. Textdokumente zeigen auf Tablet- und Computerbildschirmen keine feinen grauen Linien mehr zwischen den Absätzen.
+Eine TOML-Datei (.toml) öffnet sich als Baum ihrer Schlüssel und Werte oder als Quelltext. Ein Container mit einem Flyleaf von bis zu 1 MiB wird jetzt beurteilt, statt als unbestimmt zu gelten.
 """
 
 [locales."en-us"]
 whats-new = """
-Slipcase Viewer now opens OpenDocument presentations (.odp), one slide at a time with their speaker notes. Inside a container it shows the document whatever it is: a PDF, Word, Excel or PowerPoint file, a picture, audio or video, text or CSV. A spreadsheet title that runs past a frozen column now shows in full. Text documents no longer show faint gray lines between paragraphs on a tablet or computer screen.
+A .toml file opens as a tree of its keys and values, or as its source. A container with a flyleaf of up to 1 MiB is now judged, where it used to read as undetermined.
 """

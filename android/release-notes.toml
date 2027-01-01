@@ -2,14 +2,14 @@
 # against the release being shipped, so notes left from last time stop the
 # release rather than reaching the listing. Limit: 500 characters.
 
-version = "0.2.2"
+version = "0.3.0"
 
 [locales."en-US"]
 whats-new = """
-This update changes nothing on Android. It fixes how iPhone and iPad open Slipcase containers.
+A .toml file opens as a tree of its keys and values, or as its source. A container with a flyleaf of up to 1 MiB is now judged, where it used to read as undetermined.
 """
 
 [locales."de-DE"]
 whats-new = """
-Dieses Update ändert nichts unter Android. Es behebt, wie iPhone und iPad Slipcase-Container öffnen.
+Eine TOML-Datei (.toml) öffnet sich als Baum ihrer Schlüssel und Werte oder als Quelltext. Ein Container mit einem Flyleaf von bis zu 1 MiB wird jetzt beurteilt, statt als unbestimmt zu gelten.
 """
